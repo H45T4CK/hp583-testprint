@@ -16,19 +16,25 @@
       --text-dim: #94a3b8;
       --text-muted: #64748b;
       --accent: #38bdf8;
+      --accent-dark: #0284c7;
       --accent-soft: rgba(56, 189, 248, 0.12);
       --ok: #22c55e;
       --warn: #f59e0b;
       --danger: #ef4444;
 
+      /* Print tokens */
       --p-ink: #0f172a;
       --p-sub: #475569;
       --p-line: #cbd5e1;
+      --p-line-strong: #64748b;
+      --p-bg-soft: #f8fafc;
       --slot-h: 48mm;
       --slot-gap: 3mm;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     html, body {
       margin: 0;
@@ -69,7 +75,11 @@
       gap: 10px;
     }
 
-    .brand-left { display: flex; align-items: center; gap: 10px; }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
     .brand-dot {
       width: 34px;
@@ -95,8 +105,19 @@
       letter-spacing: -0.3px;
     }
 
-    .brand h1 { margin: 0; font-size: 13.5px; font-weight: 700; color: #f8fafc; line-height: 1.2; }
-    .brand p { margin: 1px 0 0; font-size: 11px; color: var(--text-dim); }
+    .brand h1 {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
 
     .status-card {
       background: var(--bg-card);
@@ -108,7 +129,12 @@
       gap: 8px;
     }
 
-    .status-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .status-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
 
     .pill {
       display: inline-flex;
@@ -125,6 +151,7 @@
     .pill-cyan { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(56,189,248,0.28); }
     .pill-ok { background: rgba(34,197,94,0.14); color: #4ade80; border: 1px solid rgba(34,197,94,0.28); }
     .pill-warn { background: rgba(245,158,11,0.14); color: #fbbf24; border: 1px solid rgba(245,158,11,0.28); }
+    .pill-muted { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; }
 
     .pulse-dot {
       width: 6px;
@@ -154,9 +181,18 @@
       transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .status-meta { display: flex; justify-content: space-between; font-size: 10.8px; color: var(--text-dim); }
+    .status-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.8px;
+      color: var(--text-dim);
+    }
 
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
 
     .btn {
       appearance: none;
@@ -173,7 +209,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
     }
 
     .btn:hover { background: #1e2d47; border-color: #3b5073; }
@@ -188,16 +224,26 @@
       padding: 10px 12px;
       box-shadow: 0 4px 16px rgba(56, 189, 248, 0.24);
     }
+
     .btn-primary:hover { background: #7dd3fc; border-color: #7dd3fc; }
 
-    .btn-success { background: rgba(34, 197, 94, 0.16); color: #4ade80; border-color: rgba(34, 197, 94, 0.35); }
+    .btn-success {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border-color: rgba(34, 197, 94, 0.35);
+    }
     .btn-success:hover { background: rgba(34, 197, 94, 0.26); }
 
-    .btn-danger { background: rgba(239, 68, 68, 0.12); color: #f87171; border-color: rgba(239, 68, 68, 0.28); }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.12);
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.28);
+    }
     .btn-danger:hover { background: rgba(239, 68, 68, 0.22); }
 
     .btn-sm { font-size: 11px; padding: 6px 9px; border-radius: 7px; }
 
+    /* Tabs */
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -227,7 +273,13 @@
       box-shadow: inset 0 0 0 1px var(--border);
     }
 
-    .tab-pane { display: none; flex-direction: column; gap: 10px; animation: fadeIn 0.2s ease; }
+    .tab-pane {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      animation: fadeIn 0.2s ease;
+    }
+
     .tab-pane.active { display: flex; }
 
     @keyframes fadeIn {
@@ -256,7 +308,11 @@
       justify-content: space-between;
     }
 
-    .slot-picker { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    .slot-picker {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
 
     .slot-chip {
       appearance: none;
@@ -268,23 +324,43 @@
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+      position: relative;
       transition: all 0.15s ease;
       font-family: inherit;
     }
 
-    .slot-chip.done { background: rgba(34, 197, 94, 0.14); color: #4ade80; border-color: rgba(34, 197, 94, 0.35); }
-    .slot-chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .slot-chip.done {
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .slot-chip.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
     .slot-chip:hover { border-color: #64748b; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
 
-    label.lbl { display: flex; flex-direction: column; gap: 3px; font-size: 10.5px; color: var(--text-dim); font-weight: 500; }
+    label.lbl {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 10.5px;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
 
     input[type="text"],
     input[type="url"],
     input[type="date"],
     input[type="time"],
+    input[type="number"],
     select,
     textarea {
       width: 100%;
@@ -299,10 +375,17 @@
       transition: border-color 0.15s ease;
     }
 
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
     textarea { resize: vertical; min-height: 46px; line-height: 1.35; }
 
-    .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 8px; }
+    .check-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 8px;
+    }
 
     .chk-item {
       display: flex;
@@ -314,7 +397,13 @@
       user-select: none;
     }
 
-    .chk-item input { accent-color: var(--accent); width: 13.5px; height: 13.5px; margin: 0; cursor: pointer; }
+    .chk-item input {
+      accent-color: var(--accent);
+      width: 13.5px;
+      height: 13.5px;
+      margin: 0;
+      cursor: pointer;
+    }
 
     .toggle-row {
       display: flex;
@@ -327,8 +416,20 @@
       padding: 2px 0;
     }
 
-    .toggle-row small { display: block; color: var(--text-muted); font-size: 10px; line-height: 1.2; }
-    .toggle-row input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; flex-shrink: 0; cursor: pointer; }
+    .toggle-row small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 10px;
+      line-height: 1.2;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
 
     .hint-box {
       background: rgba(56, 189, 248, 0.08);
@@ -346,10 +447,179 @@
       color: #fde68a;
     }
 
-    .ink-lbl { display: flex; flex-direction: column; gap: 3px; font-size: 9.8px; font-weight: 700; text-align: center; color: var(--text-dim); }
-    .ink-bar-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 3px; vertical-align: middle; }
+    /* Ink input mini dots */
+    .ink-lbl {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 9.8px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-dim);
+    }
+    .ink-bar-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      margin-right: 3px;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
 
-    .history-list { display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow-y: auto; }
+    .btn-link {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      cursor: pointer;
+      padding: 0;
+    }
+    .btn-link:hover { text-decoration: underline; }
+
+    .tank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .tank-row {
+      background: #0b1220;
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 7px 8px;
+      display: grid;
+      grid-template-columns: 16px 1fr;
+      gap: 8px;
+      align-items: center;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .tank-row.is-low {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(120, 53, 15, 0.16);
+    }
+
+    .tank-gauge {
+      position: relative;
+      width: 14px;
+      height: 40px;
+      border-radius: 3px;
+      border: 1.5px solid #475569;
+      background: #090e1a;
+      overflow: hidden;
+    }
+
+    .tank-gauge-fill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 0%;
+      transition: height 0.2s ease;
+    }
+
+    .tank-gauge-mark {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 1px solid rgba(248, 250, 252, 0.45);
+      pointer-events: none;
+    }
+    .tank-gauge-mark.m-max { top: 8%; border-top-color: rgba(248, 250, 252, 0.72); }
+    .tank-gauge-mark.m-mid { top: 50%; border-top-style: dashed; border-top-color: rgba(148, 163, 184, 0.45); }
+    .tank-gauge-mark.m-min { top: 86%; border-top-color: rgba(251, 191, 36, 0.9); }
+
+    .tank-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .tank-top {
+      display: grid;
+      grid-template-columns: auto 1fr 54px;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tank-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.6px;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+      min-width: 48px;
+    }
+
+    .tank-slider {
+      width: 100%;
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 14px;
+    }
+
+    .tank-input {
+      padding: 3px 5px !important;
+      font-size: 10.8px !important;
+      font-weight: 700;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      height: 24px;
+    }
+
+    .tank-presets {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3px;
+    }
+
+    .tank-preset-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #111b2e;
+      color: var(--text-dim);
+      font-family: inherit;
+      font-size: 9.2px;
+      font-weight: 700;
+      padding: 2.5px 0;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .tank-preset-btn:hover {
+      background: #1e2d47;
+      color: #f8fafc;
+      border-color: #475569;
+    }
+
+    .tank-preset-btn.active {
+      background: var(--accent);
+      color: #062133;
+      border-color: var(--accent);
+    }
+
+    .tank-alert-inline { display: none; }
+    .tank-alert-inline.show { display: block; }
+
+    /* History list */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
 
     .history-item {
       background: #0b1220;
@@ -362,8 +632,18 @@
       gap: 4px;
     }
 
-    .history-item-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .history-item-note { color: var(--text-dim); font-size: 10.3px; line-height: 1.25; }
+    .history-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .history-item-note {
+      color: var(--text-dim);
+      font-size: 10.3px;
+      line-height: 1.25;
+    }
 
     .empty-state {
       text-align: center;
@@ -400,12 +680,31 @@
       color: var(--text-dim);
     }
 
-    .legend-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 10.8px; }
-    .legend-swatch { display: inline-flex; align-items: center; gap: 5px; }
-    .legend-box { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 10.8px;
+    }
+
+    .legend-swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-box {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
 
     /* ============== A4 PHYSICAL SHEET ============== */
-    .sheet-scaler { transform-origin: top center; }
+    .sheet-scaler {
+      transform-origin: top center;
+    }
 
     .sheet {
       width: 210mm;
@@ -423,7 +722,14 @@
       color-adjust: exact !important;
     }
 
-    .reg-mark { position: absolute; width: 4.5mm; height: 4.5mm; pointer-events: none; display: none; }
+    /* Optional registration L-marks */
+    .reg-mark {
+      position: absolute;
+      width: 4.5mm;
+      height: 4.5mm;
+      pointer-events: none;
+      display: none;
+    }
     body.show-marks .reg-mark { display: block; }
     .reg-tl { top: 4.5mm; left: 5.5mm; border-top: 0.4pt solid #64748b; border-left: 0.4pt solid #64748b; }
     .reg-tr { top: 4.5mm; right: 5.5mm; border-top: 0.4pt solid #64748b; border-right: 0.4pt solid #64748b; }
@@ -445,6 +751,7 @@
     }
     .sheet.show-feed .feed-banner { display: block; }
 
+    /* Sheet Master Header + QR Top Right */
     .sheet-header {
       height: 21mm;
       margin-bottom: 2.5mm;
@@ -459,7 +766,10 @@
       transition: opacity 0.2s ease;
     }
 
-    .sheet-header.ghost-on-screen { opacity: 0.28; }
+    .sheet-header.ghost-on-screen {
+      opacity: 0.28;
+    }
+
     .sheet-header.ghost-on-screen::after {
       content: "Header & QR tidak ikut tercetak (sudah ada di kertas)";
       position: absolute;
@@ -474,14 +784,71 @@
       border: 0.4pt solid #f59e0b;
     }
 
-    .sh-kicker { display: flex; align-items: center; gap: 1.8mm; margin-bottom: 0.9mm; }
-    .sh-badge { background: #0f172a; color: #ffffff; font-size: 5.4pt; font-weight: 800; padding: 0.55mm 1.8mm; border-radius: 0.8mm; letter-spacing: 0.5px; text-transform: uppercase; }
-    .sh-chip { background: #e0f2fe; color: #0369a1; border: 0.35pt solid #7dd3fc; font-size: 5.4pt; font-weight: 700; padding: 0.45mm 1.6mm; border-radius: 0.8mm; letter-spacing: 0.2px; }
-    .sh-chip-neutral { background: #f1f5f9; color: #334155; border: 0.35pt solid #cbd5e1; font-size: 5.3pt; font-weight: 700; padding: 0.45mm 1.6mm; border-radius: 0.8mm; }
+    .sh-kicker {
+      display: flex;
+      align-items: center;
+      gap: 1.8mm;
+      margin-bottom: 0.9mm;
+    }
 
-    .sh-title { margin: 0; font-size: 11.4pt; font-weight: 800; letter-spacing: -0.15px; color: #0f172a; line-height: 1.12; }
-    .sh-sub { margin: 0.9mm 0 0; font-size: 6pt; color: #475569; line-height: 1.2; }
-    .sh-url { margin: 0.8mm 0 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 5.4pt; color: #0369a1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 162mm; }
+    .sh-badge {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 5.4pt;
+      font-weight: 800;
+      padding: 0.55mm 1.8mm;
+      border-radius: 0.8mm;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .sh-chip {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 0.35pt solid #7dd3fc;
+      font-size: 5.4pt;
+      font-weight: 700;
+      padding: 0.45mm 1.6mm;
+      border-radius: 0.8mm;
+      letter-spacing: 0.2px;
+    }
+
+    .sh-chip-neutral {
+      background: #f1f5f9;
+      color: #334155;
+      border: 0.35pt solid #cbd5e1;
+      font-size: 5.3pt;
+      font-weight: 700;
+      padding: 0.45mm 1.6mm;
+      border-radius: 0.8mm;
+    }
+
+    .sh-title {
+      margin: 0;
+      font-size: 11.4pt;
+      font-weight: 800;
+      letter-spacing: -0.15px;
+      color: #0f172a;
+      line-height: 1.12;
+    }
+
+    .sh-sub {
+      margin: 0.9mm 0 0;
+      font-size: 6pt;
+      color: #475569;
+      line-height: 1.2;
+    }
+
+    .sh-url {
+      margin: 0.8mm 0 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 5.4pt;
+      color: #0369a1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 162mm;
+    }
 
     .qr-box {
       width: 18.8mm;
@@ -497,11 +864,29 @@
       flex-shrink: 0;
     }
 
-    .qr-box svg { width: 15.6mm; height: 15.6mm; display: block; }
-    .qr-caption { font-size: 4.1pt; font-weight: 800; letter-spacing: 0.25px; text-transform: uppercase; color: #334155; line-height: 1; margin-top: 0.2mm; }
+    .qr-box svg {
+      width: 15.6mm;
+      height: 15.6mm;
+      display: block;
+    }
+
+    .qr-caption {
+      font-size: 4.1pt;
+      font-weight: 800;
+      letter-spacing: 0.25px;
+      text-transform: uppercase;
+      color: #334155;
+      line-height: 1;
+      margin-top: 0.2mm;
+    }
 
     /* ============== SLOTS STACK ============== */
-    .slots-container { display: flex; flex-direction: column; gap: var(--slot-gap); flex: 1; }
+    .slots-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--slot-gap);
+      flex: 1;
+    }
 
     .slot-card {
       width: 190mm;
@@ -518,18 +903,67 @@
       transition: opacity 0.2s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
 
-    .slot-card.state-active { border-color: #0284c7; border-left-color: #0284c7; box-shadow: 0 0 0 1.4pt rgba(56, 189, 248, 0.55); }
-    .slot-card.state-done { opacity: 0.34; background: #f8fafc; }
-    .slot-card.state-future { border-style: dashed; border-color: #cbd5e1; border-left: 1.2mm solid #e2e8f0; background: #ffffff; }
-    .slot-card.state-future .slot-inner { opacity: 0.18; }
+    /* Screen preview states */
+    .slot-card.state-active {
+      border-color: #0284c7;
+      border-left-color: #0284c7;
+      box-shadow: 0 0 0 1.4pt rgba(56, 189, 248, 0.55);
+    }
 
-    .slot-overlay-tag { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 4; }
-    .slot-overlay-pill { padding: 1.2mm 3.5mm; border-radius: 99px; font-size: 6.8pt; font-weight: 800; letter-spacing: 0.2px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); }
-    .pill-done-ov { background: rgba(22, 101, 52, 0.92); color: #ffffff; }
-    .pill-future-ov { background: rgba(241, 245, 249, 0.96); color: #475569; border: 0.5pt dashed #94a3b8; }
+    .slot-card.state-done {
+      opacity: 0.34;
+      background: #f8fafc;
+    }
 
-    .slot-inner { display: flex; flex-direction: column; height: 100%; width: 100%; }
+    .slot-card.state-future {
+      border-style: dashed;
+      border-color: #cbd5e1;
+      border-left: 1.2mm solid #e2e8f0;
+      background: #ffffff;
+    }
 
+    .slot-card.state-future .slot-inner {
+      opacity: 0.18;
+    }
+
+    .slot-overlay-tag {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .slot-overlay-pill {
+      padding: 1.2mm 3.5mm;
+      border-radius: 99px;
+      font-size: 6.8pt;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .pill-done-ov {
+      background: rgba(22, 101, 52, 0.92);
+      color: #ffffff;
+    }
+
+    .pill-future-ov {
+      background: rgba(241, 245, 249, 0.96);
+      color: #475569;
+      border: 0.5pt dashed #94a3b8;
+    }
+
+    .slot-inner {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      width: 100%;
+    }
+
+    /* Slot Row 1: Meta */
     .sl-meta {
       display: flex;
       align-items: center;
@@ -544,15 +978,63 @@
       white-space: nowrap;
     }
 
-    .sl-meta-left { display: flex; align-items: center; gap: 2.3mm; }
-    .sl-id { background: #0f172a; color: #ffffff; font-size: 6pt; font-weight: 800; padding: 0.55mm 1.6mm; border-radius: 0.7mm; letter-spacing: 0.2px; }
-    .sl-kv strong { color: #0f172a; font-weight: 700; }
-    .sl-kv { color: #475569; }
-    .sl-sep { width: 0.35pt; height: 3mm; background: #cbd5e1; }
-    .sl-checks-inline { display: inline-flex; align-items: center; gap: 1.6mm; font-size: 5.7pt; color: #0f172a; }
-    .sl-printer-dot { display: inline-flex; align-items: center; gap: 1mm; font-weight: 800; font-size: 6pt; color: #0f172a; }
-    .sl-printer-dot i { display: inline-block; width: 1.7mm; height: 1.7mm; border-radius: 50%; background: #00aeef; }
+    .sl-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 2.3mm;
+    }
 
+    .sl-id {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 6pt;
+      font-weight: 800;
+      padding: 0.55mm 1.6mm;
+      border-radius: 0.7mm;
+      letter-spacing: 0.2px;
+    }
+
+    .sl-kv strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .sl-kv {
+      color: #475569;
+    }
+
+    .sl-sep {
+      width: 0.35pt;
+      height: 3mm;
+      background: #cbd5e1;
+    }
+
+    .sl-checks-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.6mm;
+      font-size: 5.7pt;
+      color: #0f172a;
+    }
+
+    .sl-printer-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 1mm;
+      font-weight: 800;
+      font-size: 6pt;
+      color: #0f172a;
+    }
+
+    .sl-printer-dot i {
+      display: inline-block;
+      width: 1.7mm;
+      height: 1.7mm;
+      border-radius: 50%;
+      background: #00aeef;
+    }
+
+    /* Crisp print checkbox glyph */
     .pcb {
       display: inline-flex;
       align-items: center;
@@ -569,9 +1051,15 @@
       color: #ffffff;
       background: #ffffff;
     }
-    .pcb.checked { background: #0f172a; border-color: #0f172a; }
-    .pcb.checked::after { content: "✓"; }
+    .pcb.checked {
+      background: #0f172a;
+      border-color: #0f172a;
+    }
+    .pcb.checked::after {
+      content: "✓";
+    }
 
+    /* Slot Row 2: Persiapan */
     .sl-prep {
       display: flex;
       align-items: center;
@@ -585,15 +1073,43 @@
       white-space: nowrap;
     }
 
-    .sl-row-label { font-size: 4.9pt; font-weight: 800; letter-spacing: 0.45px; text-transform: uppercase; color: #0f172a; min-width: 13mm; }
-    .sl-prep-items { display: flex; align-items: center; justify-content: space-between; flex: 1; gap: 1.5mm; }
+    .sl-row-label {
+      font-size: 4.9pt;
+      font-weight: 800;
+      letter-spacing: 0.45px;
+      text-transform: uppercase;
+      color: #0f172a;
+      min-width: 13mm;
+    }
 
-    .sl-diag { flex: 1; display: flex; align-items: center; justify-content: center; padding: 0.4mm; background: #ffffff; min-height: 0; }
-    .sl-diag svg { display: block; width: 188mm; }
+    .sl-prep-items {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1;
+      gap: 1.5mm;
+    }
 
+    /* Slot Row 3: SVG Diagnostic Band */
+    .sl-diag {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.4mm 0.4mm;
+      background: #ffffff;
+      min-height: 0;
+    }
+
+    .sl-diag svg {
+      display: block;
+      width: 188mm;
+    }
+
+    /* Slot Row 4: Ink + Hasil + Catatan */
     .sl-foot {
       display: grid;
-      grid-template-columns: 36mm 82mm 1fr;
+      grid-template-columns: 49mm 78mm 1fr;
       align-items: stretch;
       height: 8.1mm;
       border-top: 0.45pt solid #cbd5e1;
@@ -602,15 +1118,74 @@
       flex-shrink: 0;
     }
 
-    .sl-foot-cell { display: flex; align-items: center; gap: 1.2mm; padding: 0 1.8mm; border-right: 0.4pt solid #cbd5e1; overflow: hidden; }
+    .sl-foot-cell {
+      display: flex;
+      align-items: center;
+      gap: 1.2mm;
+      padding: 0 1.6mm;
+      border-right: 0.4pt solid #cbd5e1;
+      overflow: hidden;
+    }
+
     .sl-foot-cell:last-child { border-right: none; }
 
-    .ink-mini-grid { display: flex; align-items: center; gap: 1.2mm; font-size: 5pt; font-weight: 700; color: #0f172a; }
-    .ink-chip { display: inline-flex; align-items: center; gap: 0.6mm; white-space: nowrap; }
-    .ink-chip b { display: inline-block; width: 1.7mm; height: 1.7mm; border-radius: 0.3mm; }
-    .ink-val { font-weight: 600; color: #334155; min-width: 4.3mm; border-bottom: 0.3pt dotted #94a3b8; text-align: center; }
+    .ink-mini-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1;
+      gap: 1.1mm;
+      font-size: 4.7pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
 
-    .hasil-items { display: flex; align-items: center; justify-content: space-between; flex: 1; gap: 1mm; font-size: 5.2pt; white-space: nowrap; }
+    .ink-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65mm;
+      white-space: nowrap;
+    }
+
+    .ink-mini-tank {
+      position: relative;
+      width: 2.1mm;
+      height: 4.4mm;
+      border: 0.35pt solid #475569;
+      border-radius: 0.35mm;
+      background: #ffffff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .ink-mini-fill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 0%;
+    }
+
+    .ink-val {
+      font-weight: 700;
+      color: #0f172a;
+      min-width: 5.2mm;
+      border-bottom: 0.3pt dotted #94a3b8;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .ink-val.is-low { color: #b45309; }
+
+    .hasil-items {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1;
+      gap: 1mm;
+      font-size: 5.2pt;
+      white-space: nowrap;
+    }
 
     .catatan-text {
       flex: 1;
@@ -626,10 +1201,13 @@
       text-overflow: ellipsis;
     }
 
+    /* Layout density overrides */
     body[data-slots="4"] { --slot-h: 60.5mm; --slot-gap: 3mm; }
     body[data-slots="4"] .sl-meta { height: 6.4mm; font-size: 6.3pt; }
     body[data-slots="4"] .sl-prep { height: 5.1mm; font-size: 5.7pt; }
     body[data-slots="4"] .sl-foot { height: 9.8mm; font-size: 5.6pt; }
+    body[data-slots="4"] .ink-mini-tank { height: 5.2mm; }
+    body[data-slots="4"] .hasil-items { font-size: 5pt; }
 
     body[data-slots="5"] { --slot-h: 48mm; --slot-gap: 3mm; }
 
@@ -639,7 +1217,10 @@
     body[data-slots="6"] .sl-foot { height: 6.8mm; font-size: 5pt; }
     body[data-slots="6"] .sl-id { padding: 0.35mm 1.3mm; font-size: 5.4pt; }
     body[data-slots="6"] .pcb { width: 2mm; height: 2mm; font-size: 4.3pt; }
+    body[data-slots="6"] .ink-mini-tank { height: 3.9mm; }
+    body[data-slots="6"] .hasil-items { font-size: 4.8pt; }
 
+    /* Master sheet subtle footer */
     .sheet-footer {
       height: 3.5mm;
       margin-top: auto;
@@ -652,12 +1233,16 @@
       border-top: 0.3pt dashed #cbd5e1;
       flex-shrink: 0;
     }
+
     .sheet-footer.ghost-on-screen { opacity: 0.25; }
 
-    body.hemat-tinta .solid-bar-fill { opacity: 0.52; }
+    /* Mode Hemat Tinta */
+    body.hemat-tinta .solid-bar-fill,
+    body.hemat-tinta .ink-mini-fill { opacity: 0.52; }
     body.hemat-tinta .neg-box-bg { fill: #f1f5f9 !important; stroke: #0f172a !important; stroke-width: 0.45 !important; }
     body.hemat-tinta .neg-box-cross { stroke: #0f172a !important; }
-    body.hemat-tinta .sl-id, body.hemat-tinta .sh-badge { background: #334155; }
+    body.hemat-tinta .sl-id { background: #334155; }
+    body.hemat-tinta .sh-badge { background: #334155; }
 
     /* ============== MODAL & TOAST ============== */
     .modal-backdrop {
@@ -710,6 +1295,7 @@
     }
     .toast.show { transform: translateY(0); opacity: 1; }
 
+    /* Responsive mobile */
     @media (max-width: 1080px) {
       .app-shell { grid-template-columns: 1fr; }
       .sidebar { position: relative; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
@@ -717,7 +1303,10 @@
     }
 
     /* ============== EXACT A4 PRINT ENGINE ============== */
-    @page { size: A4 portrait; margin: 0; }
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
 
     @media print {
       html, body {
@@ -729,8 +1318,23 @@
         overflow: hidden !important;
       }
 
-      .sidebar, .workspace-bar, .modal-backdrop, .toast, .slot-overlay-tag { display: none !important; }
-      .app-shell, .workspace, .sheet-scaler { display: block !important; padding: 0 !important; margin: 0 !important; background: none !important; transform: none !important; }
+      .sidebar,
+      .workspace-bar,
+      .modal-backdrop,
+      .toast,
+      .slot-overlay-tag {
+        display: none !important;
+      }
+
+      .app-shell,
+      .workspace,
+      .sheet-scaler {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: none !important;
+        transform: none !important;
+      }
 
       .sheet {
         box-shadow: none !important;
@@ -741,26 +1345,51 @@
         break-after: avoid !important;
       }
 
-      .sheet-header.print-hide, .sheet-footer.print-hide, .feed-banner.print-hide { visibility: hidden !important; }
-      .sheet-header.ghost-on-screen, .sheet-footer.ghost-on-screen { opacity: 1 !important; }
-      .sheet-header.ghost-on-screen::after { display: none !important; }
+      /* Hide header/footer/feed when user prints Slot #02+ onto already-printed paper */
+      .sheet-header.print-hide,
+      .sheet-footer.print-hide,
+      .feed-banner.print-hide {
+        visibility: hidden !important;
+      }
 
-      .slot-card { box-shadow: none !important; cursor: default !important; }
-      .slot-card.print-skip { visibility: hidden !important; }
-      .slot-card.state-active, .slot-card.state-done, .slot-card.state-future {
+      .sheet-header.ghost-on-screen,
+      .sheet-footer.ghost-on-screen {
+        opacity: 1 !important;
+      }
+      .sheet-header.ghost-on-screen::after {
+        display: none !important;
+      }
+
+      /* Crucial multi-week reuse: keep exact slot height as invisible spacer! */
+      .slot-card {
+        box-shadow: none !important;
+        cursor: default !important;
+      }
+      .slot-card.print-skip {
+        visibility: hidden !important;
+      }
+      .slot-card.state-active {
+        border-color: #cbd5e1 !important;
+        border-left-color: #0f172a !important;
+      }
+      .slot-card.state-done,
+      .slot-card.state-future {
         opacity: 1 !important;
         border-style: solid !important;
         border-color: #cbd5e1 !important;
         border-left-color: #0f172a !important;
         background: #ffffff !important;
       }
-      .slot-card.state-future .slot-inner { opacity: 1 !important; }
+      .slot-card.state-future .slot-inner {
+        opacity: 1 !important;
+      }
     }
   </style>
 </head>
 <body data-slots="5">
 
 <div class="app-shell">
+  <!-- ============== SIDEBAR CONTROL PANEL ============== -->
   <aside class="sidebar">
     <div class="brand">
       <div class="brand-left">
@@ -803,7 +1432,7 @@
       <div class="field-group">
         <div class="group-title">
           <span>Pilih Slot pada Kertas</span>
-          <span style="color:var(--accent); text-transform:none; letter-spacing:0;">Auto-next aktif</span>
+          <span id="slotHintMode" style="color:var(--accent); text-transform:none; letter-spacing:0;">Auto-next aktif</span>
         </div>
         <div class="slot-picker" id="slotPicker"></div>
       </div>
@@ -855,13 +1484,111 @@
       </div>
 
       <div class="field-group">
-        <div class="group-title">Estimasi Tinta (% — opsional)</div>
-        <div class="grid-4">
-          <label class="ink-lbl"><span><i class="ink-bar-dot" style="background:#00aeef;"></i>C</span><input type="text" id="inkC" placeholder="—"></label>
-          <label class="ink-lbl"><span><i class="ink-bar-dot" style="background:#ec008c;"></i>M</span><input type="text" id="inkM" placeholder="—"></label>
-          <label class="ink-lbl"><span><i class="ink-bar-dot" style="background:#fff200; border:1px solid #64748b;"></i>Y</span><input type="text" id="inkY" placeholder="—"></label>
-          <label class="ink-lbl"><span><i class="ink-bar-dot" style="background:#000; border:1px solid #64748b;"></i>K</span><input type="text" id="inkK" placeholder="—"></label>
+        <div class="group-title">
+          <span>Level Tangki Tinta (Estimasi %)</span>
+          <button type="button" class="btn-link" id="btnClearInk">Kosongkan</button>
         </div>
+        <div class="hint-box" style="font-size:10px;">
+          HP Smart Tank 583 tidak punya sensor <strong>%</strong> digital — lihat jendela tinta transparan di depan printer, lalu klik patokan <strong>MAX / ¾ / ½ / ¼ / MIN</strong> atau geser slider.
+        </div>
+        <div class="tank-list">
+          <div class="tank-row" id="tankRowC">
+            <div class="tank-gauge">
+              <div class="tank-gauge-fill" id="tankFillC" style="background:#00aeef;"></div>
+              <div class="tank-gauge-mark m-max"></div>
+              <div class="tank-gauge-mark m-mid"></div>
+              <div class="tank-gauge-mark m-min"></div>
+            </div>
+            <div class="tank-controls">
+              <div class="tank-top">
+                <span class="tank-name"><i class="ink-bar-dot" style="background:#00aeef;"></i>C Cyan</span>
+                <input type="range" class="tank-slider" id="rangeC" min="0" max="100" step="5" value="0" aria-label="Level tinta Cyan">
+                <input type="text" class="tank-input" id="inkC" placeholder="—" aria-label="Input persen Cyan">
+              </div>
+              <div class="tank-presets" data-ink="inkC">
+                <button type="button" class="tank-preset-btn" data-val="100%">MAX</button>
+                <button type="button" class="tank-preset-btn" data-val="75%">¾</button>
+                <button type="button" class="tank-preset-btn" data-val="50%">½</button>
+                <button type="button" class="tank-preset-btn" data-val="25%">¼</button>
+                <button type="button" class="tank-preset-btn" data-val="10%">MIN</button>
+                <button type="button" class="tank-preset-btn" data-val="">—</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tank-row" id="tankRowM">
+            <div class="tank-gauge">
+              <div class="tank-gauge-fill" id="tankFillM" style="background:#ec008c;"></div>
+              <div class="tank-gauge-mark m-max"></div>
+              <div class="tank-gauge-mark m-mid"></div>
+              <div class="tank-gauge-mark m-min"></div>
+            </div>
+            <div class="tank-controls">
+              <div class="tank-top">
+                <span class="tank-name"><i class="ink-bar-dot" style="background:#ec008c;"></i>M Mag</span>
+                <input type="range" class="tank-slider" id="rangeM" min="0" max="100" step="5" value="0" aria-label="Level tinta Magenta">
+                <input type="text" class="tank-input" id="inkM" placeholder="—" aria-label="Input persen Magenta">
+              </div>
+              <div class="tank-presets" data-ink="inkM">
+                <button type="button" class="tank-preset-btn" data-val="100%">MAX</button>
+                <button type="button" class="tank-preset-btn" data-val="75%">¾</button>
+                <button type="button" class="tank-preset-btn" data-val="50%">½</button>
+                <button type="button" class="tank-preset-btn" data-val="25%">¼</button>
+                <button type="button" class="tank-preset-btn" data-val="10%">MIN</button>
+                <button type="button" class="tank-preset-btn" data-val="">—</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tank-row" id="tankRowY">
+            <div class="tank-gauge">
+              <div class="tank-gauge-fill" id="tankFillY" style="background:#fff200;"></div>
+              <div class="tank-gauge-mark m-max"></div>
+              <div class="tank-gauge-mark m-mid"></div>
+              <div class="tank-gauge-mark m-min"></div>
+            </div>
+            <div class="tank-controls">
+              <div class="tank-top">
+                <span class="tank-name"><i class="ink-bar-dot" style="background:#fff200; border:1px solid #64748b;"></i>Y Yel</span>
+                <input type="range" class="tank-slider" id="rangeY" min="0" max="100" step="5" value="0" aria-label="Level tinta Yellow">
+                <input type="text" class="tank-input" id="inkY" placeholder="—" aria-label="Input persen Yellow">
+              </div>
+              <div class="tank-presets" data-ink="inkY">
+                <button type="button" class="tank-preset-btn" data-val="100%">MAX</button>
+                <button type="button" class="tank-preset-btn" data-val="75%">¾</button>
+                <button type="button" class="tank-preset-btn" data-val="50%">½</button>
+                <button type="button" class="tank-preset-btn" data-val="25%">¼</button>
+                <button type="button" class="tank-preset-btn" data-val="10%">MIN</button>
+                <button type="button" class="tank-preset-btn" data-val="">—</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tank-row" id="tankRowK">
+            <div class="tank-gauge">
+              <div class="tank-gauge-fill" id="tankFillK" style="background:#e2e8f0;"></div>
+              <div class="tank-gauge-mark m-max"></div>
+              <div class="tank-gauge-mark m-mid"></div>
+              <div class="tank-gauge-mark m-min"></div>
+            </div>
+            <div class="tank-controls">
+              <div class="tank-top">
+                <span class="tank-name"><i class="ink-bar-dot" style="background:#000000; border:1px solid #64748b;"></i>K Blk</span>
+                <input type="range" class="tank-slider" id="rangeK" min="0" max="100" step="5" value="0" aria-label="Level tinta Black">
+                <input type="text" class="tank-input" id="inkK" placeholder="—" aria-label="Input persen Black">
+              </div>
+              <div class="tank-presets" data-ink="inkK">
+                <button type="button" class="tank-preset-btn" data-val="100%">MAX</button>
+                <button type="button" class="tank-preset-btn" data-val="75%">¾</button>
+                <button type="button" class="tank-preset-btn" data-val="50%">½</button>
+                <button type="button" class="tank-preset-btn" data-val="25%">¼</button>
+                <button type="button" class="tank-preset-btn" data-val="10%">MIN</button>
+                <button type="button" class="tank-preset-btn" data-val="">—</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hint-box warn tank-alert-inline" id="inkLowAlert" style="font-size:10px;"></div>
       </div>
 
       <div class="field-group">
@@ -875,7 +1602,7 @@
           <label class="chk-item"><input type="checkbox" id="resCalib"> Kalibrasi ulang</label>
         </div>
         <label class="lbl">Catatan
-          <textarea id="inpNote" placeholder="Contoh: Nozzle kuning sempat putus 1 garis, normal setelah 1× Clean."></textarea>
+          <textarea id="inpNote" placeholder="Contoh: Nozzle kuning sempat putus 1 garis, normal setelah 1× Clean. (Kosongkan jika mau tulis pulpen)"></textarea>
         </label>
       </div>
     </div>
@@ -983,11 +1710,11 @@
   <main class="workspace">
     <div class="workspace-bar">
       <div class="legend-row">
-        <span class="legend-swatch"><i class="legend-box" style="border:2px solid #0284c7; background:rgba(56,189,248,0.18);"></i> Slot aktif</span>
-        <span class="legend-swatch"><i class="legend-box" style="background:rgba(34,197,94,0.3); border:1px solid #4ade80;"></i> Sudah tercetak</span>
-        <span class="legend-swatch"><i class="legend-box" style="border:1px dashed #64748b;"></i> Kosong</span>
+        <span class="legend-swatch"><i class="legend-box" style="border:2px solid #0284c7; background:rgba(56,189,248,0.18);"></i> Slot aktif (akan dicetak)</span>
+        <span class="legend-swatch"><i class="legend-box" style="background:rgba(34,197,94,0.3); border:1px solid #4ade80;"></i> Sudah tercetak (dilewati/kosong)</span>
+        <span class="legend-swatch"><i class="legend-box" style="border:1px dashed #64748b;"></i> Slot kosong minggu depan</span>
       </div>
-      <div>A4 · 210 × 297 mm · Skala 1:1</div>
+      <div id="previewInfo">A4 · 210 × 297 mm · Skala 1:1</div>
     </div>
 
     <div class="sheet-scaler" id="sheetScaler">
@@ -1007,7 +1734,7 @@
               <span class="sh-chip-neutral" id="hdrSlotChip">5 SLOT / LEMBAR</span>
             </div>
             <h2 class="sh-title" id="hdrTitle">HP SMART TANK 583 — TES CETAK BERKALA</h2>
-            <p class="sh-sub">A4 Plain · Skala 100% · CMYK/RGB · Gradasi 100%→5% · Nozzle · Skala 40 mm (1:1) · Micro-Text</p>
+            <p class="sh-sub">12 ppm K · 5 ppm C · A4 Plain · Skala 100% · CMYK/RGB · Gradasi · Nozzle · Skala 40 mm (1:1) · Micro-Text</p>
             <div class="sh-url" id="hdrUrlText">https://h45t4ck.github.io/hp583-testprint/</div>
           </div>
           <div class="qr-box">
@@ -1027,11 +1754,11 @@
   </main>
 </div>
 
-<!-- MODAL KONFIRMASI AUTO-ADVANCE -->
+<!-- MODAL KONFIRMASI AUTO-ADVANCE SETELAH CETAK -->
 <div class="modal-backdrop" id="postPrintModal">
   <div class="modal-card">
     <h3 id="modalTitle">Slot #01 selesai dicetak?</h3>
-    <p id="modalDesc">Kalau hasil cetaknya sudah keluar rapi di kertas, konfirmasi sekarang agar log tersimpan otomatis dan posisi cetak langsung bergeser ke slot berikutnya.</p>
+    <p id="modalDesc">Kalau hasil cetaknya sudah keluar rapi di kertas, konfirmasi sekarang agar log tersimpan otomatis dan posisi cetak langsung bergeser ke slot berikutnya untuk minggu depan.</p>
     <div class="grid-2">
       <button type="button" class="btn btn-success" id="btnModalConfirm">✓ Ya, Simpan &amp; Lanjut</button>
       <button type="button" class="btn" id="btnModalCancel">Belum / Batal</button>
@@ -1039,11 +1766,11 @@
   </div>
 </div>
 
-<!-- MODAL LEMBAR BARU -->
+<!-- MODAL KONFIRMASI LEMBAR BARU -->
 <div class="modal-backdrop" id="newSheetModal">
   <div class="modal-card">
     <h3>Mulai Kertas A4 Baru?</h3>
-    <p>Slot yang sudah selesai pada lembar saat ini tetap tersimpan di tab <strong>Riwayat</strong>, lalu lembar baru otomatis kembali ke <strong>Slot #01</strong> dengan <strong>Header &amp; QR Code</strong> aktif.</p>
+    <p>Slot yang sudah selesai pada lembar saat ini akan tetap tersimpan di tab <strong>Riwayat</strong>, lalu lembar baru otomatis kembali ke <strong>Slot #01</strong> dengan <strong>Header &amp; QR Code</strong> menyala.</p>
     <div class="grid-2">
       <button type="button" class="btn btn-primary" style="grid-column:auto;" id="btnConfirmNewSheet">Mulai Lembar Baru</button>
       <button type="button" class="btn" id="btnCancelNewSheet">Batal</button>
@@ -1063,6 +1790,7 @@
 
   /* =========================================================================
    * 1. PURE-JS ISO/IEC 18004 QR CODE GENERATOR (Byte Mode, ECC M, v1-v10)
+   *    100% self-contained & offline, verified via OpenCV QRCodeDetector.
    * ========================================================================= */
   const QR_M_SPECS = {
     1:  [26,  10, 1, 16, 0, 0],
@@ -1156,7 +1884,9 @@
     const dataCap = g1b * g1d + g2b * g2d;
     const lenBits = ver <= 9 ? 8 : 16;
     const bits = [];
-    const push = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+    const push = (val, n) => {
+      for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1);
+    };
 
     push(0b0100, 4);
     push(dataBytes.length, lenBits);
@@ -1174,7 +1904,8 @@
     let pIdx = 0;
     while (cw.length < dataCap) { cw.push(pads[pIdx % 2]); pIdx++; }
 
-    const dataBlocks = [], ecBlocks = [];
+    const dataBlocks = [];
+    const ecBlocks = [];
     let pos = 0;
     for (let i = 0; i < g1b; i++) {
       const blk = cw.slice(pos, pos + g1d); pos += g1d;
@@ -1198,7 +1929,10 @@
     const res = Array.from({ length: size }, () => new Array(size).fill(false));
 
     const setFn = (r, c, val) => {
-      if (r >= 0 && r < size && c >= 0 && c < size) { mat[r][c] = val ? 1 : 0; res[r][c] = true; }
+      if (r >= 0 && r < size && c >= 0 && c < size) {
+        mat[r][c] = val ? 1 : 0;
+        res[r][c] = true;
+      }
     };
 
     const placeFinder = (r0, c0) => {
@@ -1216,7 +1950,9 @@
         }
       }
     };
-    placeFinder(0, 0); placeFinder(0, size - 7); placeFinder(size - 7, 0);
+    placeFinder(0, 0);
+    placeFinder(0, size - 7);
+    placeFinder(size - 7, 0);
 
     for (const r0 of ALIGN_POS[ver]) {
       for (const c0 of ALIGN_POS[ver]) {
@@ -1236,15 +1972,23 @@
     }
     setFn(size - 8, 8, 1);
 
-    for (let i = 0; i < 9; i++) { if (!res[8][i]) setFn(8, i, 0); if (!res[i][8]) setFn(i, 8, 0); }
-    for (let i = 0; i < 8; i++) { setFn(8, size - 1 - i, 0); if (i < 7) setFn(size - 1 - i, 8, 0); }
+    for (let i = 0; i < 9; i++) {
+      if (!res[8][i]) setFn(8, i, 0);
+      if (!res[i][8]) setFn(i, 8, 0);
+    }
+    for (let i = 0; i < 8; i++) {
+      setFn(8, size - 1 - i, 0);
+      if (i < 7) setFn(size - 1 - i, 8, 0);
+    }
 
     if (ver >= 7) {
       const vb = bchVersion(ver);
       for (let i = 0; i < 18; i++) {
         const bit = (vb >> i) & 1;
-        setFn(size - 11 + (i % 3), Math.floor(i / 3), bit);
-        setFn(Math.floor(i / 3), size - 11 + (i % 3), bit);
+        const a = size - 11 + (i % 3);
+        const b = Math.floor(i / 3);
+        setFn(a, b, bit);
+        setFn(b, a, bit);
       }
     }
 
@@ -1255,10 +1999,14 @@
         const r = upward ? (size - 1 - step) : step;
         for (const dc of [0, -1]) {
           const c = col + dc;
-          if (!res[r][c]) { mat[r][c] = bitIdx < stream.length ? stream[bitIdx] : 0; bitIdx++; }
+          if (!res[r][c]) {
+            mat[r][c] = bitIdx < stream.length ? stream[bitIdx] : 0;
+            bitIdx++;
+          }
         }
       }
-      upward = !upward; col -= 2;
+      upward = !upward;
+      col -= 2;
     }
 
     const maskFn = (m, r, c) => {
@@ -1274,8 +2022,14 @@
       }
     };
 
-    const tlCoords = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
-    const otherCoords = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
+    const tlCoords = [
+      [8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],
+      [7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]
+    ];
+    const otherCoords = [
+      [size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],
+      [8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]
+    ];
 
     const applyFormat = (g, m) => {
       const fmt = bchFormat((0b00 << 3) | m);
@@ -1317,7 +2071,9 @@
     for (let m = 0; m < 8; m++) {
       const g = mat.map(row => row.slice());
       for (let r = 0; r < size; r++) {
-        for (let c = 0; c < size; c++) if (!res[r][c] && maskFn(m, r, c)) g[r][c] ^= 1;
+        for (let c = 0; c < size; c++) {
+          if (!res[r][c] && maskFn(m, r, c)) g[r][c] ^= 1;
+        }
       }
       applyFormat(g, m);
       const p = penalty(g);
@@ -1331,24 +2087,24 @@
     if (!q) {
       return { svg: `<svg viewBox="0 0 21 21"><rect width="21" height="21" fill="#fee2e2"/><text x="10.5" y="12" text-anchor="middle" font-size="3.2" fill="#991b1b">URL!</text></svg>`, version: null };
     }
-    const quiet = 2;
+    const quiet = 2; // compact printed quiet zone inside white padded box
     const total = q.size + quiet * 2;
     let d = "";
     for (let r = 0; r < q.size; r++) {
-      for (let c = 0; c < q.size; c++) if (q.grid[r][c]) d += `M${c + quiet},${r + quiet}h1v1h-1z`;
+      for (let c = 0; c < q.size; c++) {
+        if (q.grid[r][c]) d += `M${c + quiet},${r + quiet}h1v1h-1z`;
+      }
     }
-    return {
-      svg: `<svg viewBox="0 0 ${total} ${total}" xmlns="${SVG_NS}" shape-rendering="crispEdges" role="img" aria-label="QR Code Repo"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${d}" fill="#000000"/></svg>`,
-      version: q.version,
-      size: q.size
-    };
+    const svg = `<svg viewBox="0 0 ${total} ${total}" xmlns="${SVG_NS}" shape-rendering="crispEdges" role="img" aria-label="QR Code Repo"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${d}" fill="#000000"/></svg>`;
+    return { svg, version: q.version, size: q.size };
   }
 
   /* =========================================================================
    * 2. VECTOR DIAGNOSTIC STRIP SVG BUILDER (EXACT 1:1 mm SCALE!)
+   *    Maintains exact circularity and 40.0 mm physical ruler in 4/5/6 slots.
    * ========================================================================= */
   function buildDiagnosticSvg(slotIdx, svgHeightMm) {
-    const h = svgHeightMm;
+    const h = svgHeightMm; // 25.5 (4/5 slot) or 21.0 (6 slot)
     const compact = h < 23;
     const topY = compact ? 3.5 : 3.9;
     const botY = h - 0.6;
@@ -1367,13 +2123,17 @@
       `<text x="${x}" y="2.45" font-size="1.95" font-weight="800" fill="#0f172a">${title}</text>` +
       `<text x="${subX}" y="2.45" font-size="1.45" font-weight="500" fill="#64748b">· ${sub}</text>`;
 
+    // Column dividers
     for (const dx of [34.25, 78.75, 116.75, 159.25]) {
       out += `<line x1="${dx}" y1="0.8" x2="${dx}" y2="${botY}" stroke="#cbd5e1" stroke-width="0.22"/>`;
     }
 
-    // COL 1: WARNA SOLID
+    // ---- COL 1: WARNA SOLID · CMYK · RGB · MIX (x=0..33) ----
     out += hdr(0.2, "WARNA SOLID", "CMYK·RGB·MIX", 15.2);
-    const solids = [["C","#00aeef"],["M","#ec008c"],["Y","#fff200"],["K","#000000"],["R","#e31b23"],["G","#00a651"],["B","#2e3192"],["50","#808080"]];
+    const solids = [
+      ["C", "#00aeef"], ["M", "#ec008c"], ["Y", "#fff200"], ["K", "#000000"],
+      ["R", "#e31b23"], ["G", "#00a651"], ["B", "#2e3192"], ["50", "#808080"]
+    ];
     const barW = 3.7, barGap = 0.48;
     const solidH = compact ? actH * 0.56 : actH * 0.60;
     const solidLblY = topY + solidH + 1.8;
@@ -1384,7 +2144,15 @@
       out += `<text x="${(bx + barW / 2).toFixed(2)}" y="${solidLblY.toFixed(2)}" font-size="1.4" font-weight="700" fill="#334155" text-anchor="middle">${lbl}</text>`;
     });
 
-    const mixes = [["25%","#bfbfbf","#334155"],["75%","#404040","#ffffff"],["OR","#f97316","#ffffff"],["TL","#0d9488","#ffffff"],["PR","#7c3aed","#ffffff"],["SK","#e8b490","#334155"]];
+    // Secondary reference swatches below
+    const mixes = [
+      ["25%", "#bfbfbf", "#334155"],
+      ["75%", "#404040", "#ffffff"],
+      ["OR", "#f97316", "#ffffff"],
+      ["TL", "#0d9488", "#ffffff"],
+      ["PR", "#7c3aed", "#ffffff"],
+      ["SK", "#e8b490", "#334155"]
+    ];
     const mixY = solidLblY + (compact ? 0.6 : 0.9);
     const mixH = Math.max(2.4, botY - mixY - 0.15);
     const mixW = 5.1, mixGap = 0.46;
@@ -1394,7 +2162,7 @@
       out += `<text x="${(mx + mixW / 2).toFixed(2)}" y="${(mixY + mixH / 2 + 0.55).toFixed(2)}" font-size="1.25" font-weight="700" fill="${tc}" text-anchor="middle">${lbl}</text>`;
     });
 
-    // COL 2: GRADASI TINTA
+    // ---- COL 2: GRADASI TINTA · 100% -> 5% (x=35.5..77.5) ----
     out += hdr(35.6, "GRADASI TINTA", "100%→5%", 51.6);
     const gradCh = [
       { l: "C", c: ["#00aeef","#38c4f4","#73d6f8","#a8e7fb","#d6f4fd","#ebfafe"] },
@@ -1416,68 +2184,103 @@
       const sy = ry + stepH + 0.18;
       out += `<rect class="solid-bar-fill" x="${gx0}" y="${sy.toFixed(2)}" width="${(6*gw + 5*gg).toFixed(2)}" height="${smoothH}" fill="url(#${gid}${ch.l})" stroke="#e2e8f0" stroke-width="0.08"/>`;
     });
-    ["100%", "75%", "50%", "25%", "10%", "5%"].forEach((p, i) => {
-      out += `<text x="${(gx0 + i * (gw + gg) + gw / 2).toFixed(2)}" y="${(botY - 0.1).toFixed(2)}" font-size="1.3" font-weight="600" fill="#64748b" text-anchor="middle">${p}</text>`;
+    const pctLabels = ["100%", "75%", "50%", "25%", "10%", "5%"];
+    pctLabels.forEach((p, i) => {
+      const lx = gx0 + i * (gw + gg) + gw / 2;
+      out += `<text x="${lx.toFixed(2)}" y="${(botY - 0.1).toFixed(2)}" font-size="1.3" font-weight="600" fill="#64748b" text-anchor="middle">${p}</text>`;
     });
 
-    // COL 3: CEK NOZZLE
+    // ---- COL 3: CEK NOZZLE · UTUH = NORMAL (x=80..115.5) ----
     out += hdr(80.1, "CEK NOZZLE", "Utuh=normal", 93.4);
-    const nozCh = [{ l:"C", c:"#00aeef", sw:0.46 }, { l:"M", c:"#ec008c", sw:0.46 }, { l:"Y", c:"#ffe600", sw:0.56 }, { l:"K", c:"#000000", sw:0.46 }];
-    const nStep = (compact ? actH - 0.6 : actH - 3.6) / 4;
+    const nozCh = [
+      { l: "C", c: "#00aeef", sw: 0.46 },
+      { l: "M", c: "#ec008c", sw: 0.46 },
+      { l: "Y", c: "#ffe600", sw: 0.56 },
+      { l: "K", c: "#000000", sw: 0.46 }
+    ];
+    const nAreaH = compact ? actH - 0.6 : actH - 3.6;
+    const nStep = nAreaH / 4;
     nozCh.forEach((ch, r) => {
       const ny = topY + r * nStep + 0.5;
-      out += `<text x="80.9" y="${(ny + 1.9).toFixed(2)}" font-size="1.75" font-weight="800" fill="${ch.l === "Y" ? "#a16207" : ch.c}" text-anchor="middle">${ch.l}</text>`;
+      const lblCol = ch.l === "Y" ? "#a16207" : ch.c;
+      out += `<text x="80.9" y="${(ny + 1.9).toFixed(2)}" font-size="1.75" font-weight="800" fill="${lblCol}" text-anchor="middle">${ch.l}</text>`;
+      // Staircase nozzle segments across x=83.1..114.9
+      const segW = 2.65;
       let up = true;
-      for (let x = 83.1; x < 114.2; x += 2.65) {
+      for (let x = 83.1; x < 114.2; x += segW) {
         const yy = up ? ny + 0.35 : ny + 1.45;
-        out += `<line x1="${x.toFixed(2)}" y1="${yy.toFixed(2)}" x2="${Math.min(x + 2.65, 114.9).toFixed(2)}" y2="${yy.toFixed(2)}" stroke="${ch.c}" stroke-width="${ch.sw}"/>`;
+        const x2 = Math.min(x + segW, 114.9);
+        out += `<line x1="${x.toFixed(2)}" y1="${yy.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${yy.toFixed(2)}" stroke="${ch.c}" stroke-width="${ch.sw}" stroke-linecap="butt"/>`;
         up = !up;
       }
+      // Razor-thin continuous baseline check
       out += `<line x1="83.1" y1="${(ny + 2.35).toFixed(2)}" x2="114.9" y2="${(ny + 2.35).toFixed(2)}" stroke="${ch.c}" stroke-width="0.30"/>`;
+      // Tiny vertical end ticks
       out += `<line x1="83.1" y1="${ny.toFixed(2)}" x2="83.1" y2="${(ny + 2.55).toFixed(2)}" stroke="${ch.c}" stroke-width="0.18"/>`;
       out += `<line x1="114.9" y1="${ny.toFixed(2)}" x2="114.9" y2="${(ny + 2.55).toFixed(2)}" stroke="${ch.c}" stroke-width="0.18"/>`;
     });
     if (!compact) {
+      // Extra micro-vertical alignment comb (black bidirectional check)
       const cy1 = botY - 2.6, cy2 = botY - 0.5;
       out += `<text x="80.9" y="${(cy2 - 0.3).toFixed(2)}" font-size="1.15" font-weight="700" fill="#64748b" text-anchor="middle">BI</text>`;
-      for (let x = 83.1; x <= 114.9; x += 1.2) out += `<line x1="${x.toFixed(2)}" y1="${cy1.toFixed(2)}" x2="${x.toFixed(2)}" y2="${cy2.toFixed(2)}" stroke="#0f172a" stroke-width="0.14"/>`;
+      for (let x = 83.1; x <= 114.9; x += 1.2) {
+        out += `<line x1="${x.toFixed(2)}" y1="${cy1.toFixed(2)}" x2="${x.toFixed(2)}" y2="${cy2.toFixed(2)}" stroke="#0f172a" stroke-width="0.14"/>`;
+      }
       out += `<line x1="83.1" y1="${((cy1+cy2)/2).toFixed(2)}" x2="114.9" y2="${((cy1+cy2)/2).toFixed(2)}" stroke="#00aeef" stroke-width="0.14"/>`;
     }
 
-    // COL 4: PRESISI & SKALA 40 MM
+    // ---- COL 4: PRESISI & SKALA 40 MM EXACT 1:1 (x=118..158) ----
     out += hdr(118.0, "PRESISI & SKALA", "40 mm (1:1)", 136.4);
     const tCenterY = compact ? topY + 4.9 : topY + 6.4;
     const tR = compact ? 4.3 : 5.2;
+
+    // 4a. Concentric CMYK crosshair circle
     const cCx = 123.3;
-    [[tR,"#0f172a",0.25],[tR*0.76,"#00aeef",0.32],[tR*0.52,"#ec008c",0.32],[tR*0.28,"#ffe600",0.36]].forEach(([r, col, sw]) => {
+    [[tR, "#0f172a", 0.25], [tR*0.76, "#00aeef", 0.32], [tR*0.52, "#ec008c", 0.32], [tR*0.28, "#ffe600", 0.36]].forEach(([r, col, sw]) => {
       out += `<circle cx="${cCx}" cy="${tCenterY}" r="${r.toFixed(2)}" fill="none" stroke="${col}" stroke-width="${sw}"/>`;
     });
     out += `<line x1="${(cCx-tR-0.6).toFixed(2)}" y1="${tCenterY}" x2="${(cCx+tR+0.6).toFixed(2)}" y2="${tCenterY}" stroke="#0f172a" stroke-width="0.14"/>`;
     out += `<line x1="${cCx}" y1="${(tCenterY-tR-0.6).toFixed(2)}" x2="${cCx}" y2="${(tCenterY+tR+0.6).toFixed(2)}" stroke="#0f172a" stroke-width="0.14"/>`;
 
-    const sqS = compact ? 8.2 : 10.0, sqX = 129.6, sqY = tCenterY - sqS / 2;
+    // 4b. Diagonal registration square (M + C diagonals + K cross)
+    const sqS = compact ? 8.2 : 10.0;
+    const sqX = 129.6, sqY = tCenterY - sqS / 2;
     out += `<rect x="${sqX}" y="${sqY.toFixed(2)}" width="${sqS}" height="${sqS}" fill="none" stroke="#0f172a" stroke-width="0.26"/>`;
     out += `<line x1="${sqX}" y1="${sqY.toFixed(2)}" x2="${(sqX+sqS).toFixed(2)}" y2="${(sqY+sqS).toFixed(2)}" stroke="#00aeef" stroke-width="0.34"/>`;
     out += `<line x1="${(sqX+sqS).toFixed(2)}" y1="${sqY.toFixed(2)}" x2="${sqX}" y2="${(sqY+sqS).toFixed(2)}" stroke="#ec008c" stroke-width="0.34"/>`;
     out += `<line x1="${sqX}" y1="${tCenterY}" x2="${(sqX+sqS).toFixed(2)}" y2="${tCenterY}" stroke="#0f172a" stroke-width="0.15"/>`;
     out += `<line x1="${(sqX+sqS/2).toFixed(2)}" y1="${sqY.toFixed(2)}" x2="${(sqX+sqS/2).toFixed(2)}" y2="${(sqY+sqS).toFixed(2)}" stroke="#0f172a" stroke-width="0.15"/>`;
 
-    const cbX = 141.0, cbY = tCenterY - sqS / 2, cbH = Math.floor(sqS);
+    // 4c. Dual Checkerboard (coarse 1.0 mm + fine 0.5 mm ink bleed test)
+    const cbX = 141.0, cbY = tCenterY - sqS / 2;
+    const cbH = Math.floor(sqS);
     out += `<rect x="${cbX}" y="${cbY.toFixed(2)}" width="9.0" height="${cbH}" fill="#ffffff" stroke="#0f172a" stroke-width="0.16"/>`;
-    for (let r = 0; r < cbH; r++) for (let c = 0; c < 4; c++) if ((r + c) % 2 === 0) out += `<rect x="${(cbX + c).toFixed(2)}" y="${(cbY + r).toFixed(2)}" width="1" height="1" fill="#000000"/>`;
-    for (let r = 0; r < cbH * 2; r++) for (let c = 0; c < 10; c++) if ((r + c) % 2 === 0) out += `<rect x="${(cbX + 4 + c * 0.5).toFixed(2)}" y="${(cbY + r * 0.5).toFixed(2)}" width="0.5" height="0.5" fill="#000000"/>`;
+    for (let r = 0; r < cbH; r++) {
+      for (let c = 0; c < 4; c++) {
+        if ((r + c) % 2 === 0) out += `<rect x="${(cbX + c).toFixed(2)}" y="${(cbY + r).toFixed(2)}" width="1" height="1" fill="#000000"/>`;
+      }
+    }
+    for (let r = 0; r < cbH * 2; r++) {
+      for (let c = 0; c < 10; c++) {
+        if ((r + c) % 2 === 0) out += `<rect x="${(cbX + 4 + c * 0.5).toFixed(2)}" y="${(cbY + r * 0.5).toFixed(2)}" width="0.5" height="0.5" fill="#000000"/>`;
+      }
+    }
 
+    // 4d. Mini radial angle fan
     const aCx = 154.5, aR = compact ? 3.5 : 4.2;
     for (let deg = 0; deg < 180; deg += 30) {
-      const rad = deg * Math.PI / 180, dx = Math.cos(rad) * aR, dy = Math.sin(rad) * aR;
+      const rad = deg * Math.PI / 180;
+      const dx = Math.cos(rad) * aR, dy = Math.sin(rad) * aR;
       out += `<line x1="${(aCx-dx).toFixed(2)}" y1="${(tCenterY-dy).toFixed(2)}" x2="${(aCx+dx).toFixed(2)}" y2="${(tCenterY+dy).toFixed(2)}" stroke="#0f172a" stroke-width="${deg % 90 === 0 ? 0.22 : 0.12}"/>`;
     }
     out += `<circle cx="${aCx}" cy="${tCenterY}" r="${aR}" fill="none" stroke="#94a3b8" stroke-width="0.14"/>`;
 
+    // 4e. EXACT PHYSICAL 0..40 mm RULER (x = 118.0 .. 158.0)
     const rulY = botY - (compact ? 4.4 : 4.9);
     out += `<line x1="118" y1="${rulY.toFixed(2)}" x2="158" y2="${rulY.toFixed(2)}" stroke="#0f172a" stroke-width="0.24"/>`;
     for (let mm = 0; mm <= 40; mm++) {
-      const rx = 118 + mm, is10 = mm % 10 === 0, is5 = mm % 5 === 0;
+      const rx = 118 + mm;
+      const is10 = mm % 10 === 0, is5 = mm % 5 === 0;
       const tLen = is10 ? 2.55 : (is5 ? 1.8 : 1.15);
       out += `<line x1="${rx}" y1="${rulY.toFixed(2)}" x2="${rx}" y2="${(rulY + tLen).toFixed(2)}" stroke="#0f172a" stroke-width="${is10 ? 0.24 : 0.13}"/>`;
       if (is10) {
@@ -1487,7 +2290,7 @@
       }
     }
 
-    // COL 5: KETAJAMAN & MICRO-TEXT
+    // ---- COL 5: TEKS, MICRO-TEXT & KETAJAMAN (x=160.5..188) ----
     out += hdr(160.5, "KETAJAMAN", "0.1–1.0 mm", 173.4);
     const txTop = topY + (compact ? 3.8 : 4.6);
     out += `<text x="160.5" y="${txTop.toFixed(2)}" font-size="${compact ? 4.6 : 5.4}" font-weight="900" fill="#000000">Aa</text>`;
@@ -1495,31 +2298,52 @@
     out += `<text x="168.0" y="${(txTop - (compact ? 0.1 : 0.35)).toFixed(2)}" font-size="1.35" fill="#475569">HP583 · 0123456</text>`;
     out += `<text x="160.5" y="${(txTop + (compact ? 1.6 : 2.1)).toFixed(2)}" font-size="1.2" fill="#0f172a">Micro 4pt: ketajaman tepi huruf</text>`;
 
-    const negS = compact ? 7.6 : 8.5, negX = 179.4, negY = topY + 0.3;
+    // Inverted black square with white hairline crosshair
+    const negS = compact ? 7.6 : 8.5;
+    const negX = 179.4, negY = topY + 0.3;
     out += `<rect class="neg-box-bg" x="${negX}" y="${negY.toFixed(2)}" width="${negS}" height="${negS}" fill="#000000" stroke="#000000" stroke-width="0.1"/>`;
     out += `<line class="neg-box-cross" x1="${(negX + 1.0).toFixed(2)}" y1="${(negY + negS/2).toFixed(2)}" x2="${(negX + negS - 1.0).toFixed(2)}" y2="${(negY + negS/2).toFixed(2)}" stroke="#ffffff" stroke-width="0.18"/>`;
     out += `<line class="neg-box-cross" x1="${(negX + negS/2).toFixed(2)}" y1="${(negY + 1.0).toFixed(2)}" x2="${(negX + negS/2).toFixed(2)}" y2="${(negY + negS - 1.0).toFixed(2)}" stroke="#ffffff" stroke-width="0.18"/>`;
 
-    const lwList = [["0.1",0.10],["0.2",0.20],["0.4",0.40],["0.6",0.60],["1.0",1.00]];
+    // Line-weight bars 0.1 .. 1.0 mm
+    const lwList = [
+      ["0.1", 0.10], ["0.2", 0.20], ["0.4", 0.40], ["0.6", 0.60], ["1.0", 1.00]
+    ];
     const lwStartY = topY + (compact ? 8.3 : 10.6);
-    const lwGap = (botY - lwStartY - (compact ? 1.2 : 1.7)) / (lwList.length - 1);
+    const lwSpan = botY - lwStartY - (compact ? 1.2 : 1.7);
+    const lwGap = lwSpan / (lwList.length - 1);
     lwList.forEach(([lbl, mm], i) => {
       const ly = lwStartY + i * lwGap;
       out += `<line x1="160.5" y1="${ly.toFixed(2)}" x2="183.7" y2="${ly.toFixed(2)}" stroke="#000000" stroke-width="${mm}"/>`;
       out += `<text x="184.4" y="${(ly + 0.5).toFixed(2)}" font-size="1.32" font-weight="600" fill="#475569">${lbl}</text>`;
     });
+    // Tiny dashed hairline at bottom
     out += `<line x1="160.5" y1="${(botY - 0.35).toFixed(2)}" x2="183.7" y2="${(botY - 0.35).toFixed(2)}" stroke="#0f172a" stroke-width="0.16" stroke-dasharray="1.1 0.8"/>`;
 
-    return out + `</svg>`;
+    out += `</svg>`;
+    return out;
   }
 
   /* =========================================================================
    * 3. STATE MANAGEMENT & LOCALSTORAGE
    * ========================================================================= */
-  const pad2 = (n) => String(n).padStart(2, "0");
-  const todayIso = () => { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; };
-  const nowTime = () => { const d = new Date(); return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
-  const formatIdDate = (iso) => (!iso || !iso.includes("-")) ? "—" : iso.split("-").reverse().join("/");
+  function pad2(n) { return String(n).padStart(2, "0"); }
+
+  function todayIso() {
+    const d = new Date();
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  }
+
+  function nowTime() {
+    const d = new Date();
+    return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  }
+
+  function formatIdDate(iso) {
+    if (!iso || !iso.includes("-")) return "—";
+    const [y, m, d] = iso.split("-");
+    return `${d}/${m}/${y}`;
+  }
 
   function addDaysIso(iso, days) {
     if (!iso) return "";
@@ -1532,24 +2356,47 @@
   function daysBetween(isoA, isoB) {
     const a = new Date(`${isoA}T00:00:00`).getTime();
     const b = new Date(`${isoB}T00:00:00`).getTime();
-    return (isNaN(a) || isNaN(b)) ? null : Math.round((b - a) / 86400000);
+    if (isNaN(a) || isNaN(b)) return null;
+    return Math.round((b - a) / 86400000);
   }
 
   function createEmptySlotData(slotNum) {
     return {
-      slot: slotNum, date: todayIso(), time: nowTime(), intervalDays: 14, quality: "Normal",
-      connWifi: true, connUsb: false, connApp: true,
-      prepKosong: true, prepArah: true, prepTinta: true, prepOnline: true, prepNormal: true, prepSkala: true,
-      inkC: "", inkM: "", inkY: "", inkK: "",
-      resNormal: false, resPutus: false, resPudar: false, resMeleset: false, resClean: false, resCalib: false,
-      note: "", status: "empty", printedAt: null
+      slot: slotNum,
+      date: todayIso(),
+      time: nowTime(),
+      intervalDays: 14,
+      quality: "Normal",
+      connWifi: true,
+      connUsb: false,
+      connApp: true,
+      prepKosong: true,
+      prepArah: true,
+      prepTinta: true,
+      prepOnline: true,
+      prepNormal: true,
+      prepSkala: true,
+      inkC: "",
+      inkM: "",
+      inkY: "",
+      inkK: "",
+      resNormal: false,
+      resPutus: false,
+      resPudar: false,
+      resMeleset: false,
+      resClean: false,
+      resCalib: false,
+      note: "",
+      status: "empty", // "empty" | "done"
+      printedAt: null
     };
   }
 
   function detectDefaultUrl() {
-    return (location.protocol === "http:" || location.protocol === "https:")
-      ? `${location.origin}${location.pathname}`
-      : DEFAULT_REPO_URL;
+    if (location.protocol === "http:" || location.protocol === "https:") {
+      return `${location.origin}${location.pathname}`;
+    }
+    return DEFAULT_REPO_URL;
   }
 
   function createDefaultState() {
@@ -1568,7 +2415,7 @@
       activeSlot: 1,
       manualHeaderOverride: false,
       slots: Array.from({ length: 6 }, (_, i) => createEmptySlotData(i + 1)),
-      history: []
+      history: [] // archived entries across sheets
     };
   }
 
@@ -1588,14 +2435,21 @@
         }),
         history: Array.isArray(parsed.history) ? parsed.history : []
       };
+      // Refresh active slot default date/time if not yet completed
       const active = merged.slots[merged.activeSlot - 1];
-      if (active && active.status !== "done") { active.date = todayIso(); active.time = nowTime(); }
+      if (active && active.status !== "done") {
+        active.date = todayIso();
+        active.time = nowTime();
+      }
+      // If online on GitHub Pages and stored URL is still placeholder, auto-adopt live URL!
       if ((location.protocol === "http:" || location.protocol === "https:") &&
           (!merged.config.qrUrl || merged.config.qrUrl === DEFAULT_REPO_URL)) {
         merged.config.qrUrl = detectDefaultUrl();
       }
       return merged;
-    } catch { return createDefaultState(); }
+    } catch {
+      return createDefaultState();
+    }
   }
 
   let state = loadState();
@@ -1616,40 +2470,137 @@
     t._timer = setTimeout(() => t.classList.remove("show"), 2600);
   }
 
-  const escapeHtml = (str) => String(str || "").replace(/[&<>"']/g, ch => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[ch]));
+  function escapeHtml(str) {
+    return String(str || "").replace(/[&<>"']/g, ch => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[ch]));
+  }
 
-  const getActiveSlotObj = () => state.slots[state.activeSlot - 1];
-  const autoSyncHeaderRule = () => { if (!state.manualHeaderOverride) state.config.printHeader = (state.activeSlot === 1); };
+  function getActiveSlotObj() {
+    return state.slots[state.activeSlot - 1];
+  }
+
+  function autoSyncHeaderRule() {
+    if (!state.manualHeaderOverride) {
+      state.config.printHeader = (state.activeSlot === 1);
+    }
+  }
 
   /* =========================================================================
    * 4. RENDERING
    * ========================================================================= */
+  const INK_CHANNELS = [
+    { key: "inkC", name: "Cyan",    rowId: "tankRowC", fillId: "tankFillC", rangeId: "rangeC" },
+    { key: "inkM", name: "Magenta", rowId: "tankRowM", fillId: "tankFillM", rangeId: "rangeM" },
+    { key: "inkY", name: "Yellow",  rowId: "tankRowY", fillId: "tankFillY", rangeId: "rangeY" },
+    { key: "inkK", name: "Black",   rowId: "tankRowK", fillId: "tankFillK", rangeId: "rangeK" }
+  ];
+
+  function parseInkPercent(raw) {
+    const s = String(raw ?? "").trim();
+    if (!s) return null;
+    const low = s.toLowerCase();
+    if (low === "max" || low === "full" || low === "penuh") return 100;
+    if (s === "¾" || s === "3/4") return 75;
+    if (s === "½" || s === "1/2") return 50;
+    if (s === "¼" || s === "1/4") return 25;
+    if (low === "min" || low === "low" || low === "habis") return low === "habis" ? 0 : 10;
+    const m = low.match(/^~?\s*(\d{1,3})\s*%?$/);
+    if (!m) return null;
+    return Math.max(0, Math.min(100, Number(m[1])));
+  }
+
+  function formatInkDisplay(raw) {
+    const s = String(raw ?? "").trim();
+    if (!s) return "";
+    if (/^\d{1,3}$/.test(s)) return `${Math.max(0, Math.min(100, Number(s)))}%`;
+    return s;
+  }
+
+  function renderInkControls(syncTextInputs = true) {
+    const slot = getActiveSlotObj();
+    const lowWarnings = [];
+
+    INK_CHANNELS.forEach(ch => {
+      const rawVal = String(slot[ch.key] ?? "");
+      const pct = parseInkPercent(rawVal);
+      const isLow = pct !== null && pct <= 15;
+      if (isLow) lowWarnings.push(`${ch.name} (${formatInkDisplay(rawVal) || pct + "%"})`);
+
+      const row = document.getElementById(ch.rowId);
+      const fill = document.getElementById(ch.fillId);
+      const range = document.getElementById(ch.rangeId);
+      const input = document.getElementById(ch.key);
+
+      if (row) row.classList.toggle("is-low", isLow);
+      if (fill) fill.style.height = pct === null ? "0%" : `${pct}%`;
+      if (range) range.value = pct === null ? "0" : String(pct);
+      if (syncTextInputs && input && input.value !== rawVal) input.value = rawVal;
+
+      const group = document.querySelector(`.tank-presets[data-ink="${ch.key}"]`);
+      if (group) {
+        group.querySelectorAll(".tank-preset-btn").forEach(btn => {
+          const bv = btn.dataset.val;
+          if (bv === "") {
+            btn.classList.toggle("active", rawVal.trim() === "");
+          } else {
+            btn.classList.toggle("active", pct !== null && parseInkPercent(bv) === pct && rawVal.trim() !== "");
+          }
+        });
+      }
+    });
+
+    const alertEl = document.getElementById("inkLowAlert");
+    if (alertEl) {
+      if (lowWarnings.length > 0) {
+        alertEl.textContent = `⚠ Tinta hampir habis: ${lowWarnings.join(", ")}. Segera isi ulang sebelum selang kemasukan udara.`;
+        alertEl.classList.add("show");
+      } else {
+        alertEl.classList.remove("show");
+      }
+    }
+  }
+
+  function buildInkChipHtml(rawVal, fillColor) {
+    const pct = parseInkPercent(rawVal);
+    const disp = formatInkDisplay(rawVal);
+    const hStyle = pct === null ? "0%" : `${pct}%`;
+    const isLow = pct !== null && pct <= 15;
+    return `<span class="ink-chip"><span class="ink-mini-tank"><span class="ink-mini-fill" style="height:${hStyle}; background:${fillColor};"></span></span><span class="ink-val${isLow ? " is-low" : ""}">${escapeHtml(disp)}</span></span>`;
+  }
+
   function renderStatusAndSidebar() {
     const n = state.config.slotsPerSheet;
     if (state.activeSlot > n) state.activeSlot = n;
 
     const doneCount = state.slots.slice(0, n).filter(s => s.status === "done").length;
+    const pct = Math.round((doneCount / n) * 100);
+
     document.getElementById("lembarBadge").textContent = `Lembar #${pad2(state.sheetNumber)}`;
     document.getElementById("activeSlotPill").innerHTML = `<span class="pulse-dot"></span>Slot #${pad2(state.activeSlot)} / ${n}`;
-    document.getElementById("progressFill").style.width = `${Math.round((doneCount / n) * 100)}%`;
+    document.getElementById("progressFill").style.width = `${pct}%`;
     document.getElementById("progressText").textContent = `${doneCount} dari ${n} slot selesai`;
 
     const slot = getActiveSlotObj();
     document.getElementById("nextDueText").textContent = `Siklus: +${slot.intervalDays} hari`;
 
+    // Last print elapsed warning
     const lastHist = state.history[0];
     const hintEl = document.getElementById("lastPrintHint");
     if (lastHist && lastHist.date) {
       const diff = daysBetween(lastHist.date, todayIso());
       if (diff !== null) {
-        hintEl.innerHTML = diff >= Number(lastHist.intervalDays || 14)
-          ? `<span style="color:#fbbf24; font-weight:700;">⚠ ${diff} hari lalu</span>`
-          : `Terakhir: ${diff === 0 ? "hari ini" : diff + " hari lalu"}`;
+        if (diff >= Number(lastHist.intervalDays || 14)) {
+          hintEl.innerHTML = `<span style="color:#fbbf24; font-weight:700;">⚠ ${diff} hari lalu</span>`;
+        } else {
+          hintEl.textContent = `Terakhir: ${diff === 0 ? "hari ini" : diff + " hari lalu"}`;
+        }
       }
-    } else hintEl.textContent = "Belum ada riwayat";
+    } else {
+      hintEl.textContent = "Belum ada riwayat";
+    }
 
+    // Slot picker buttons
     const picker = document.getElementById("slotPicker");
     picker.innerHTML = "";
     picker.style.gridTemplateColumns = `repeat(${n}, 1fr)`;
@@ -1664,26 +2615,43 @@
         state.activeSlot = i;
         state.manualHeaderOverride = false;
         autoSyncHeaderRule();
-        if (state.slots[i - 1].status !== "done") { state.slots[i - 1].date = todayIso(); state.slots[i - 1].time = nowTime(); }
+        if (state.slots[i - 1].status !== "done") {
+          state.slots[i - 1].date = todayIso();
+          state.slots[i - 1].time = nowTime();
+        }
         saveState();
         renderAll();
       });
       picker.appendChild(btn);
     }
 
+    // Populate active slot inputs
     const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
     const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
 
-    setVal("inpDate", slot.date); setVal("inpTime", slot.time);
-    setVal("inpInterval", String(slot.intervalDays)); setVal("inpQuality", slot.quality);
-    setChk("connWifi", slot.connWifi); setChk("connUsb", slot.connUsb); setChk("connApp", slot.connApp);
-    setChk("prepKosong", slot.prepKosong); setChk("prepArah", slot.prepArah); setChk("prepTinta", slot.prepTinta);
-    setChk("prepOnline", slot.prepOnline); setChk("prepNormal", slot.prepNormal); setChk("prepSkala", slot.prepSkala);
-    setVal("inkC", slot.inkC); setVal("inkM", slot.inkM); setVal("inkY", slot.inkY); setVal("inkK", slot.inkK);
-    setChk("resNormal", slot.resNormal); setChk("resPutus", slot.resPutus); setChk("resPudar", slot.resPudar);
-    setChk("resMeleset", slot.resMeleset); setChk("resClean", slot.resClean); setChk("resCalib", slot.resCalib);
+    setVal("inpDate", slot.date);
+    setVal("inpTime", slot.time);
+    setVal("inpInterval", String(slot.intervalDays));
+    setVal("inpQuality", slot.quality);
+    setChk("connWifi", slot.connWifi);
+    setChk("connUsb", slot.connUsb);
+    setChk("connApp", slot.connApp);
+    setChk("prepKosong", slot.prepKosong);
+    setChk("prepArah", slot.prepArah);
+    setChk("prepTinta", slot.prepTinta);
+    setChk("prepOnline", slot.prepOnline);
+    setChk("prepNormal", slot.prepNormal);
+    setChk("prepSkala", slot.prepSkala);
+    renderInkControls(true);
+    setChk("resNormal", slot.resNormal);
+    setChk("resPutus", slot.resPutus);
+    setChk("resPudar", slot.resPudar);
+    setChk("resMeleset", slot.resMeleset);
+    setChk("resClean", slot.resClean);
+    setChk("resCalib", slot.resCalib);
     setVal("inpNote", slot.note);
 
+    // Config controls
     setVal("cfgSlots", String(state.config.slotsPerSheet));
     setVal("cfgPrintMode", state.config.printMode);
     setVal("cfgPrinter", state.config.printer);
@@ -1693,10 +2661,12 @@
     setChk("cfgShowMarks", state.config.showMarks);
     setChk("cfgEcoInk", state.config.ecoInk);
 
+    // Main print button label
     document.getElementById("btnPrint").textContent = state.config.printMode === "all"
       ? `Cetak Semua ${n} Slot (Master A4)`
       : `Cetak Slot #${pad2(state.activeSlot)} (A4 100%)`;
 
+    // Body toggles
     document.body.dataset.slots = String(n);
     document.body.classList.toggle("hemat-tinta", !!state.config.ecoInk);
     document.body.classList.toggle("show-marks", !!state.config.showMarks);
@@ -1704,7 +2674,8 @@
 
   function renderHeaderAndQr() {
     const n = state.config.slotsPerSheet;
-    const shouldPrintHeader = state.config.printMode === "all" || state.config.printHeader;
+    const isAll = state.config.printMode === "all";
+    const shouldPrintHeader = isAll || state.config.printHeader;
 
     document.getElementById("hdrSheetChip").textContent = `LEMBAR #${pad2(state.sheetNumber)}`;
     document.getElementById("hdrSlotChip").textContent = `${n} SLOT / LEMBAR`;
@@ -1726,18 +2697,22 @@
     const header = document.getElementById("sheetHeader");
     const footer = document.getElementById("sheetFooter");
     const feed = document.getElementById("feedBanner");
+    const sheet = document.getElementById("a4Sheet");
+
     header.classList.toggle("print-hide", !shouldPrintHeader);
     header.classList.toggle("ghost-on-screen", !shouldPrintHeader);
     footer.classList.toggle("print-hide", !shouldPrintHeader);
     footer.classList.toggle("ghost-on-screen", !shouldPrintHeader);
-    document.getElementById("a4Sheet").classList.toggle("show-feed", !!state.config.showFeed);
+    sheet.classList.toggle("show-feed", !!state.config.showFeed);
     feed.classList.toggle("print-hide", !shouldPrintHeader);
 
-    document.getElementById("ftrLeft").textContent = `${state.config.printer} · Lembar #${pad2(state.sheetNumber)} (${n} slot/kertas) · ${state.config.printMode === "all" ? "Master Reference" : "Mode Pakai Ulang Kertas"}`;
+    document.getElementById("ftrLeft").textContent = `${state.config.printer} · Lembar #${pad2(state.sheetNumber)} (${n} slot/kertas) · ${isAll ? "Master Reference" : "Mode Pakai Ulang Kertas"}`;
     document.getElementById("ftrRight").textContent = `A4 210×297 mm · Skala 100% · ${urlStr}`;
   }
 
-  const pcb = (checked, label) => `<span><i class="pcb${checked ? " checked" : ""}"></i>${escapeHtml(label)}</span>`;
+  function pcb(checked, label) {
+    return `<span><i class="pcb${checked ? " checked" : ""}"></i>${escapeHtml(label)}</span>`;
+  }
 
   function renderSlots() {
     const container = document.getElementById("slotsContainer");
@@ -1753,16 +2728,27 @@
       const isDone = (s.status === "done");
       const nextDate = addDaysIso(s.date, s.intervalDays);
 
-      let stateClass = "state-future", overlayHtml = "", printSkip = false;
-      if (isAll) { stateClass = isActive ? "state-active" : ""; }
-      else if (isActive) { stateClass = "state-active"; }
-      else if (isDone) {
-        stateClass = "state-done"; printSkip = true;
+      let stateClass = "state-future";
+      let overlayHtml = "";
+      let printSkip = false;
+
+      if (isAll) {
+        stateClass = isActive ? "state-active" : "";
+        printSkip = false;
+      } else if (isActive) {
+        stateClass = "state-active";
+        printSkip = false;
+      } else if (isDone) {
+        stateClass = "state-done";
+        printSkip = true;
         overlayHtml = `<div class="slot-overlay-tag"><span class="slot-overlay-pill pill-done-ov">✓ Slot #${pad2(i)} sudah tercetak (${formatIdDate(s.date)}) — dilewati saat print</span></div>`;
       } else {
-        stateClass = "state-future"; printSkip = true;
+        stateClass = "state-future";
+        printSkip = true;
         overlayHtml = `<div class="slot-overlay-tag"><span class="slot-overlay-pill pill-future-ov">Slot #${pad2(i)} kosong — klik untuk pindah</span></div>`;
       }
+
+      const diagSvg = buildDiagnosticSvg(i, svgH);
 
       html += `
       <article class="slot-card ${stateClass}${printSkip ? " print-skip" : ""}" data-slot="${i}">
@@ -1777,35 +2763,50 @@
               <span class="sl-sep"></span>
               <span class="sl-kv">Jam <strong>${escapeHtml(s.time || "—")} WIB</strong></span>
               <span class="sl-sep"></span>
-              <span class="sl-checks-inline">${pcb(s.connWifi, "Wi-Fi")}${pcb(s.connUsb, "USB")}${pcb(s.connApp, "App HP")}</span>
+              <span class="sl-checks-inline">
+                ${pcb(s.connWifi, "Wi-Fi")}
+                ${pcb(s.connUsb, "USB")}
+                ${pcb(s.connApp, "App HP")}
+              </span>
               <span class="sl-sep"></span>
               <span class="sl-kv">Mode <strong>${escapeHtml(s.quality)}</strong></span>
             </div>
             <span class="sl-printer-dot"><i></i>${escapeHtml(shortPrinter)}</span>
           </div>
+
           <div class="sl-prep">
             <span class="sl-row-label">Persiapan</span>
             <div class="sl-prep-items">
-              ${pcb(s.prepKosong, "Area kertas kosong")}${pcb(s.prepArah, "Arah feeder benar")}${pcb(s.prepTinta, "Level tinta aman")}
-              ${pcb(s.prepOnline, "Printer online")}${pcb(s.prepNormal, "Kualitas Normal")}${pcb(s.prepSkala, "Skala 100%")}
+              ${pcb(s.prepKosong, "Area kertas kosong")}
+              ${pcb(s.prepArah, "Arah feeder benar")}
+              ${pcb(s.prepTinta, "Level tinta aman")}
+              ${pcb(s.prepOnline, "Printer online")}
+              ${pcb(s.prepNormal, "Kualitas Normal")}
+              ${pcb(s.prepSkala, "Skala 100%")}
             </div>
           </div>
-          <div class="sl-diag">${buildDiagnosticSvg(i, svgH)}</div>
+
+          <div class="sl-diag">${diagSvg}</div>
+
           <div class="sl-foot">
             <div class="sl-foot-cell">
-              <span class="sl-row-label" style="min-width:9mm;">Tinta</span>
+              <span class="sl-row-label" style="min-width:7.2mm;">Tinta</span>
               <div class="ink-mini-grid">
-                <span class="ink-chip"><b style="background:#00aeef;"></b><span class="ink-val">${escapeHtml(s.inkC || "")}</span></span>
-                <span class="ink-chip"><b style="background:#ec008c;"></b><span class="ink-val">${escapeHtml(s.inkM || "")}</span></span>
-                <span class="ink-chip"><b style="background:#fff200; border:0.3pt solid #64748b;"></b><span class="ink-val">${escapeHtml(s.inkY || "")}</span></span>
-                <span class="ink-chip"><b style="background:#000;"></b><span class="ink-val">${escapeHtml(s.inkK || "")}</span></span>
+                ${buildInkChipHtml(s.inkC, "#00aeef")}
+                ${buildInkChipHtml(s.inkM, "#ec008c")}
+                ${buildInkChipHtml(s.inkY, "#ffe600")}
+                ${buildInkChipHtml(s.inkK, "#0f172a")}
               </div>
             </div>
             <div class="sl-foot-cell">
-              <span class="sl-row-label" style="min-width:9.5mm;">Hasil</span>
+              <span class="sl-row-label" style="min-width:8.5mm;">Hasil</span>
               <div class="hasil-items">
-                ${pcb(s.resNormal, "Normal")}${pcb(s.resPutus, "Putus")}${pcb(s.resPudar, "Pudar")}
-                ${pcb(s.resMeleset, "Meleset")}${pcb(s.resClean, "Clean")}${pcb(s.resCalib, "Kalibrasi")}
+                ${pcb(s.resNormal, "Normal")}
+                ${pcb(s.resPutus, "Putus")}
+                ${pcb(s.resPudar, "Pudar")}
+                ${pcb(s.resMeleset, "Meleset")}
+                ${pcb(s.resClean, "Clean")}
+                ${pcb(s.resCalib, "Kalibrasi")}
               </div>
             </div>
             <div class="sl-foot-cell">
@@ -1818,6 +2819,8 @@
     }
 
     container.innerHTML = html;
+
+    // Click slot card on preview to jump directly
     container.querySelectorAll(".slot-card").forEach(card => {
       card.addEventListener("click", () => {
         const idx = Number(card.dataset.slot);
@@ -1858,13 +2861,14 @@
       if (item.resClean) tags.push("Clean head");
       if (item.resCalib) tags.push("Kalibrasi");
       const hasIssue = item.resPutus || item.resPudar || item.resMeleset || item.resClean || item.resCalib;
-      const inkInfo = [item.inkC && `C:${item.inkC}`, item.inkM && `M:${item.inkM}`, item.inkY && `Y:${item.inkY}`, item.inkK && `K:${item.inkK}`].filter(Boolean).join(" · ");
+      const badgeCls = hasIssue ? "pill-warn" : "pill-ok";
+      const inkInfo = [item.inkC && `C:${formatInkDisplay(item.inkC)}`, item.inkM && `M:${formatInkDisplay(item.inkM)}`, item.inkY && `Y:${formatInkDisplay(item.inkY)}`, item.inkK && `K:${formatInkDisplay(item.inkK)}`].filter(Boolean).join(" · ");
 
       return `
         <div class="history-item">
           <div class="history-item-top">
             <strong style="color:#f8fafc;">L${pad2(item.sheetNumber)}·#${pad2(item.slot)} — ${formatIdDate(item.date)} ${escapeHtml(item.time || "")}</strong>
-            <span class="pill ${hasIssue ? "pill-warn" : "pill-ok"}" style="font-size:9.3px; padding:2px 6px;">${tags.length ? escapeHtml(tags.join(", ")) : "Tercatat"}</span>
+            <span class="pill ${badgeCls}" style="font-size:9.3px; padding:2px 6px;">${tags.length ? escapeHtml(tags.join(", ")) : "Tercatat"}</span>
           </div>
           ${inkInfo ? `<div class="history-item-note">Tinta: ${escapeHtml(inkInfo)}</div>` : ""}
           ${item.note ? `<div class="history-item-note">“${escapeHtml(item.note)}”</div>` : ""}
@@ -1877,7 +2881,7 @@
     const ws = document.querySelector(".workspace");
     if (!scaler || !ws) return;
     const avail = ws.clientWidth - 28;
-    const sheetPx = 210 * 3.7795275591;
+    const sheetPx = 210 * 3.7795275591; // ~793.7px
     if (avail > 0 && avail < sheetPx) {
       const s = Math.max(0.42, avail / sheetPx);
       scaler.style.transform = `scale(${s})`;
@@ -1897,7 +2901,7 @@
   }
 
   /* =========================================================================
-   * 5. ACTIONS
+   * 5. ACTIONS: AUTO-ADVANCE, NEW SHEET, EXPORT/IMPORT
    * ========================================================================= */
   function completeActiveAndAdvance() {
     const n = state.config.slotsPerSheet;
@@ -1905,6 +2909,7 @@
     slot.status = "done";
     slot.printedAt = new Date().toISOString();
 
+    // Upsert into history (latest first)
     const entry = {
       id: `${state.sheetNumber}-${slot.slot}-${slot.date}-${slot.time}`,
       sheetNumber: state.sheetNumber,
@@ -1915,9 +2920,16 @@
     if (existingIdx >= 0) state.history.splice(existingIdx, 1);
     state.history.unshift(entry);
 
+    // Find next open slot below
     let nextSlot = null;
-    for (let i = state.activeSlot + 1; i <= n; i++) if (state.slots[i - 1].status !== "done") { nextSlot = i; break; }
-    if (!nextSlot) for (let i = 1; i <= n; i++) if (state.slots[i - 1].status !== "done") { nextSlot = i; break; }
+    for (let i = state.activeSlot + 1; i <= n; i++) {
+      if (state.slots[i - 1].status !== "done") { nextSlot = i; break; }
+    }
+    if (!nextSlot) {
+      for (let i = 1; i <= n; i++) {
+        if (state.slots[i - 1].status !== "done") { nextSlot = i; break; }
+      }
+    }
 
     if (nextSlot) {
       state.activeSlot = nextSlot;
@@ -1926,15 +2938,16 @@
       state.slots[nextSlot - 1].date = todayIso();
       state.slots[nextSlot - 1].time = nowTime();
       state.slots[nextSlot - 1].intervalDays = slot.intervalDays;
-      showToast(`Log disimpan! Siap di Slot #${pad2(nextSlot)} siklus berikutnya.`);
+      showToast(`Log disimpan! Otomatis siap di Slot #${pad2(nextSlot)} minggu depan.`);
     } else {
+      // Sheet is completely full -> auto-roll to next sheet!
       state.sheetNumber += 1;
       state.activeSlot = 1;
       state.manualHeaderOverride = false;
       state.config.printHeader = true;
       state.slots = Array.from({ length: 6 }, (_, i) => createEmptySlotData(i + 1));
       state.slots[0].intervalDays = slot.intervalDays;
-      showToast(`Lembar penuh! Lanjut ke Lembar #${pad2(state.sheetNumber)} · Slot #01.`);
+      showToast(`Lembar penuh & diarsipkan! Lanjut ke Lembar #${pad2(state.sheetNumber)} · Slot #01.`);
     }
 
     saveState();
@@ -1955,25 +2968,40 @@
   }
 
   function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+    a.href = url;
     a.download = filename;
     document.body.appendChild(a);
     a.click();
     a.remove();
+    URL.revokeObjectURL(url);
   }
 
   function exportJson() {
-    downloadFile(`hp583_log_${todayIso()}.json`, JSON.stringify({ exportedAt: new Date().toISOString(), app: "hp583-multiweek", state }, null, 2), "application/json");
+    const payload = JSON.stringify({ exportedAt: new Date().toISOString(), app: "hp583-multiweek", state }, null, 2);
+    downloadFile(`hp583_log_${todayIso()}.json`, payload, "application/json");
     showToast("Backup JSON berhasil diunduh.");
   }
 
   function exportCsv() {
-    const headers = ["Lembar","Slot","Tanggal","Jam","Interval_Hari","Kualitas","WiFi","USB","AppHP","Tinta_C","Tinta_M","Tinta_Y","Tinta_K","Normal","Putus","Pudar","Meleset","CleanHead","Kalibrasi","Catatan"];
+    const headers = [
+      "Lembar", "Slot", "Tanggal", "Jam", "Interval_Hari", "Kualitas",
+      "WiFi", "USB", "AppHP", "Tinta_C", "Tinta_M", "Tinta_Y", "Tinta_K",
+      "Normal", "Putus", "Pudar", "Meleset", "CleanHead", "Kalibrasi", "Catatan"
+    ];
     const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const lines = [headers.join(",")];
     state.history.slice().reverse().forEach(r => {
-      lines.push([r.sheetNumber,r.slot,r.date,r.time,r.intervalDays,r.quality,r.connWifi?1:0,r.connUsb?1:0,r.connApp?1:0,r.inkC,r.inkM,r.inkY,r.inkK,r.resNormal?1:0,r.resPutus?1:0,r.resPudar?1:0,r.resMeleset?1:0,r.resClean?1:0,r.resCalib?1:0,r.note].map(esc).join(","));
+      lines.push([
+        r.sheetNumber, r.slot, r.date, r.time, r.intervalDays, r.quality,
+        r.connWifi ? 1 : 0, r.connUsb ? 1 : 0, r.connApp ? 1 : 0,
+        formatInkDisplay(r.inkC), formatInkDisplay(r.inkM), formatInkDisplay(r.inkY), formatInkDisplay(r.inkK),
+        r.resNormal ? 1 : 0, r.resPutus ? 1 : 0, r.resPudar ? 1 : 0,
+        r.resMeleset ? 1 : 0, r.resClean ? 1 : 0, r.resCalib ? 1 : 0,
+        r.note
+      ].map(esc).join(","));
     });
     downloadFile(`hp583_riwayat_${todayIso()}.csv`, "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8");
     showToast("CSV siap dibuka di Google Sheets / Excel.");
@@ -1983,6 +3011,7 @@
    * 6. EVENT BINDINGS
    * ========================================================================= */
   function bindEvents() {
+    // Tabs
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -1992,54 +3021,146 @@
       });
     });
 
+    // Slot input binder helper
     const bindSlotField = (id, key, isCheckbox = false, isNum = false) => {
       const el = document.getElementById(id);
       const evt = (isCheckbox || el.tagName === "SELECT") ? "change" : "input";
       el.addEventListener(evt, () => {
         const s = getActiveSlotObj();
         s[key] = isCheckbox ? el.checked : (isNum ? Number(el.value) : el.value);
-        saveState(); renderStatusAndSidebar(); renderSlots();
+        saveState();
+        renderStatusAndSidebar();
+        renderSlots();
       });
     };
 
-    bindSlotField("inpDate", "date"); bindSlotField("inpTime", "time");
-    bindSlotField("inpInterval", "intervalDays", false, true); bindSlotField("inpQuality", "quality");
-    bindSlotField("connWifi", "connWifi", true); bindSlotField("connUsb", "connUsb", true); bindSlotField("connApp", "connApp", true);
-    bindSlotField("prepKosong", "prepKosong", true); bindSlotField("prepArah", "prepArah", true); bindSlotField("prepTinta", "prepTinta", true);
-    bindSlotField("prepOnline", "prepOnline", true); bindSlotField("prepNormal", "prepNormal", true); bindSlotField("prepSkala", "prepSkala", true);
-    bindSlotField("inkC", "inkC"); bindSlotField("inkM", "inkM"); bindSlotField("inkY", "inkY"); bindSlotField("inkK", "inkK");
-    bindSlotField("resNormal", "resNormal", true); bindSlotField("resPutus", "resPutus", true); bindSlotField("resPudar", "resPudar", true);
-    bindSlotField("resMeleset", "resMeleset", true); bindSlotField("resClean", "resClean", true); bindSlotField("resCalib", "resCalib", true);
+    bindSlotField("inpDate", "date");
+    bindSlotField("inpTime", "time");
+    bindSlotField("inpInterval", "intervalDays", false, true);
+    bindSlotField("inpQuality", "quality");
+    bindSlotField("connWifi", "connWifi", true);
+    bindSlotField("connUsb", "connUsb", true);
+    bindSlotField("connApp", "connApp", true);
+    bindSlotField("prepKosong", "prepKosong", true);
+    bindSlotField("prepArah", "prepArah", true);
+    bindSlotField("prepTinta", "prepTinta", true);
+    bindSlotField("prepOnline", "prepOnline", true);
+    bindSlotField("prepNormal", "prepNormal", true);
+    bindSlotField("prepSkala", "prepSkala", true);
+    INK_CHANNELS.forEach(ch => {
+      const input = document.getElementById(ch.key);
+      const range = document.getElementById(ch.rangeId);
+      const presetWrap = document.querySelector(`.tank-presets[data-ink="${ch.key}"]`);
+
+      if (input) {
+        input.addEventListener("input", () => {
+          getActiveSlotObj()[ch.key] = input.value;
+          saveState();
+          renderInkControls(false);
+          renderSlots();
+        });
+      }
+
+      if (range) {
+        range.addEventListener("input", () => {
+          getActiveSlotObj()[ch.key] = `${range.value}%`;
+          saveState();
+          renderInkControls(true);
+          renderSlots();
+        });
+      }
+
+      if (presetWrap) {
+        presetWrap.querySelectorAll(".tank-preset-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            getActiveSlotObj()[ch.key] = btn.dataset.val;
+            saveState();
+            renderInkControls(true);
+            renderSlots();
+          });
+        });
+      }
+    });
+
+    document.getElementById("btnClearInk").addEventListener("click", () => {
+      const s = getActiveSlotObj();
+      s.inkC = ""; s.inkM = ""; s.inkY = ""; s.inkK = "";
+      saveState();
+      renderInkControls(true);
+      renderSlots();
+      showToast("Estimasi level tinta dikosongkan.");
+    });
+    bindSlotField("resNormal", "resNormal", true);
+    bindSlotField("resPutus", "resPutus", true);
+    bindSlotField("resPudar", "resPudar", true);
+    bindSlotField("resMeleset", "resMeleset", true);
+    bindSlotField("resClean", "resClean", true);
+    bindSlotField("resCalib", "resCalib", true);
     bindSlotField("inpNote", "note");
 
+    // Config controls
     document.getElementById("cfgSlots").addEventListener("change", e => {
       state.config.slotsPerSheet = Number(e.target.value);
       if (state.activeSlot > state.config.slotsPerSheet) state.activeSlot = state.config.slotsPerSheet;
       saveState(); renderAll();
     });
-    document.getElementById("cfgPrintMode").addEventListener("change", e => { state.config.printMode = e.target.value; saveState(); renderAll(); });
-    document.getElementById("cfgPrinter").addEventListener("input", e => { state.config.printer = e.target.value || "HP Smart Tank 583"; saveState(); renderHeaderAndQr(); renderSlots(); });
-    document.getElementById("cfgQrUrl").addEventListener("input", e => { state.config.qrUrl = e.target.value; saveState(); renderHeaderAndQr(); });
-    document.getElementById("cfgPrintHeader").addEventListener("change", e => { state.manualHeaderOverride = true; state.config.printHeader = e.target.checked; saveState(); renderHeaderAndQr(); });
-    document.getElementById("cfgShowFeed").addEventListener("change", e => { state.config.showFeed = e.target.checked; saveState(); renderHeaderAndQr(); });
-    document.getElementById("cfgShowMarks").addEventListener("change", e => { state.config.showMarks = e.target.checked; saveState(); renderStatusAndSidebar(); });
-    document.getElementById("cfgEcoInk").addEventListener("change", e => { state.config.ecoInk = e.target.checked; saveState(); renderStatusAndSidebar(); });
+    document.getElementById("cfgPrintMode").addEventListener("change", e => {
+      state.config.printMode = e.target.value;
+      saveState(); renderAll();
+    });
+    document.getElementById("cfgPrinter").addEventListener("input", e => {
+      state.config.printer = e.target.value || "HP Smart Tank 583";
+      saveState(); renderHeaderAndQr(); renderSlots();
+    });
+    document.getElementById("cfgQrUrl").addEventListener("input", e => {
+      state.config.qrUrl = e.target.value;
+      saveState(); renderHeaderAndQr();
+    });
+    document.getElementById("cfgPrintHeader").addEventListener("change", e => {
+      state.manualHeaderOverride = true;
+      state.config.printHeader = e.target.checked;
+      saveState(); renderHeaderAndQr();
+    });
+    document.getElementById("cfgShowFeed").addEventListener("change", e => {
+      state.config.showFeed = e.target.checked;
+      saveState(); renderHeaderAndQr();
+    });
+    document.getElementById("cfgShowMarks").addEventListener("change", e => {
+      state.config.showMarks = e.target.checked;
+      saveState(); renderStatusAndSidebar();
+    });
+    document.getElementById("cfgEcoInk").addEventListener("change", e => {
+      state.config.ecoInk = e.target.checked;
+      saveState(); renderStatusAndSidebar();
+    });
 
     document.getElementById("btnUseCurrentUrl").addEventListener("click", () => {
       if (location.protocol === "http:" || location.protocol === "https:") {
         state.config.qrUrl = `${location.origin}${location.pathname}`;
-        saveState(); renderAll(); showToast("URL aktif halaman berhasil dipasang ke QR!");
-      } else showToast("Halaman masih dibuka lokal (file://). Upload dulu ke GitHub Pages.");
+        saveState(); renderAll();
+        showToast("URL aktif halaman berhasil dipasang ke QR!");
+      } else {
+        showToast("Halaman masih dibuka lokal (file://). Upload dulu ke GitHub Pages.");
+      }
     });
     document.getElementById("btnCopyUrl").addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(state.config.qrUrl || DEFAULT_REPO_URL); showToast("URL disalin ke clipboard."); }
-      catch { showToast("Gagal menyalin otomatis."); }
+      try {
+        await navigator.clipboard.writeText(state.config.qrUrl || DEFAULT_REPO_URL);
+        showToast("URL disalin ke clipboard.");
+      } catch {
+        showToast("Gagal menyalin otomatis.");
+      }
     });
 
+    // Primary actions
     let printTriggered = false;
     document.getElementById("btnPrint").addEventListener("click", () => {
       const s = getActiveSlotObj();
-      if (s.status !== "done") { s.time = nowTime(); saveState(); renderSlots(); }
+      if (s.status !== "done") {
+        s.time = nowTime();
+        saveState();
+        renderSlots();
+      }
       printTriggered = (state.config.printMode === "active");
       window.print();
     });
@@ -2050,23 +3171,39 @@
         const n = state.config.slotsPerSheet;
         const nextNum = state.activeSlot < n ? `#${pad2(state.activeSlot + 1)}` : `Lembar #${pad2(state.sheetNumber + 1)} · #01`;
         document.getElementById("modalTitle").textContent = `Slot #${pad2(state.activeSlot)} selesai dicetak?`;
-        document.getElementById("modalDesc").innerHTML = `Kalau hasil di kertas sudah rapi, konfirmasi agar log tersimpan ke <strong>Riwayat</strong> dan posisi cetak otomatis turun ke <strong>${nextNum}</strong>.`;
+        document.getElementById("modalDesc").innerHTML = `Kalau hasil di kertas sudah rapi, klik konfirmasi agar log tersimpan ke <strong>Riwayat</strong> dan posisi cetak otomatis turun ke <strong>${nextNum}</strong> untuk siklus berikutnya.`;
         document.getElementById("postPrintModal").classList.add("open");
       }
     });
 
-    document.getElementById("btnModalConfirm").addEventListener("click", () => { document.getElementById("postPrintModal").classList.remove("open"); completeActiveAndAdvance(); });
-    document.getElementById("btnModalCancel").addEventListener("click", () => { document.getElementById("postPrintModal").classList.remove("open"); });
+    document.getElementById("btnModalConfirm").addEventListener("click", () => {
+      document.getElementById("postPrintModal").classList.remove("open");
+      completeActiveAndAdvance();
+    });
+    document.getElementById("btnModalCancel").addEventListener("click", () => {
+      document.getElementById("postPrintModal").classList.remove("open");
+    });
+
     document.getElementById("btnComplete").addEventListener("click", completeActiveAndAdvance);
 
-    document.getElementById("btnNewSheet").addEventListener("click", () => { document.getElementById("newSheetModal").classList.add("open"); });
-    document.getElementById("btnConfirmNewSheet").addEventListener("click", () => { document.getElementById("newSheetModal").classList.remove("open"); startNewSheet(); });
-    document.getElementById("btnCancelNewSheet").addEventListener("click", () => { document.getElementById("newSheetModal").classList.remove("open"); });
+    document.getElementById("btnNewSheet").addEventListener("click", () => {
+      document.getElementById("newSheetModal").classList.add("open");
+    });
+    document.getElementById("btnConfirmNewSheet").addEventListener("click", () => {
+      document.getElementById("newSheetModal").classList.remove("open");
+      startNewSheet();
+    });
+    document.getElementById("btnCancelNewSheet").addEventListener("click", () => {
+      document.getElementById("newSheetModal").classList.remove("open");
+    });
 
+    // History & Backup
     document.getElementById("histFilter").addEventListener("change", renderHistory);
     document.getElementById("btnExportJson").addEventListener("click", exportJson);
     document.getElementById("btnExportCsv").addEventListener("click", exportCsv);
-    document.getElementById("btnImportJson").addEventListener("click", () => { document.getElementById("fileImport").click(); });
+    document.getElementById("btnImportJson").addEventListener("click", () => {
+      document.getElementById("fileImport").click();
+    });
     document.getElementById("fileImport").addEventListener("change", e => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -2077,17 +3214,21 @@
           const imported = data.state || data;
           if (!imported.slots || !imported.config) throw new Error("Format tidak valid");
           state = {
-            ...createDefaultState(), ...imported,
+            ...createDefaultState(),
+            ...imported,
             config: { ...createDefaultState().config, ...imported.config },
             history: Array.isArray(imported.history) ? imported.history : []
           };
-          saveState(); renderAll(); showToast("Backup JSON berhasil diimpor!");
-        } catch { showToast("File JSON tidak valid."); }
+          saveState();
+          renderAll();
+          showToast("Backup JSON berhasil diimpor!");
+        } catch {
+          showToast("File JSON tidak valid.");
+        }
       };
       reader.readAsText(file);
       e.target.value = "";
     });
-
     document.getElementById("btnResetAll").addEventListener("click", () => {
       if (confirm("Hapus seluruh riwayat dan reset ke Lembar #01 · Slot #01?")) {
         localStorage.removeItem(STORAGE_KEY);
@@ -2097,13 +3238,19 @@
       }
     });
 
+    // Escape closes modals + resize rescales preview
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
+      }
     });
     window.addEventListener("resize", fitPreviewScale);
   }
 
-  document.addEventListener("DOMContentLoaded", () => { bindEvents(); renderAll(); });
+  document.addEventListener("DOMContentLoaded", () => {
+    bindEvents();
+    renderAll();
+  });
 })();
 </script>
 </body>
